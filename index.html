@@ -183,7 +183,7 @@ p{margin:0}a{color:inherit}
 
 <main class="wrap">
 <section class="hero rv">
-<div class="ph"><img src="img/jerusha.jpg" alt="Jerusha Jawahar"></div>
+<div class="ph"><img src="jerusha.jpg" alt="Jerusha Jawahar"></div>
 <div>
 <small>ANALYST · ENGINEER · DERBYSHIRE, UK</small>
 <h1>Hi, I'm Jerusha. <em>I solve problems,</em> from circuits to business processes.</h1>
@@ -329,7 +329,7 @@ SC.forEach((s,i)=>{const b=document.createElement('i');b.appendChild(document.cr
 const bars=[...spbar.children];let cur=0,el=0,playing=false,raf=0,lastT=0,lastFocus=null;
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const render=i=>{const s=SC[i];spin.classList.remove('show');
- let h='';if(s.ph)h+='<div class="sp-ph"><img src="img/jerusha.jpg" alt="Jerusha Jawahar"></div>';
+ let h='';if(s.ph)h+='<div class="sp-ph"><img src="jerusha.jpg" alt="Jerusha Jawahar"></div>';
  h+=`<span class="sp-k">${esc(s.k)}</span><h2 class="sp-t">${esc(s.t)}</h2><p class="sp-s">${esc(s.s)}</p>`;
  if(s.chips)h+='<div class="sp-chips">'+s.chips.map(c=>`<span class="${c[1]?'hl':''}">${esc(c[0])}</span>`).join('')+'</div>';
  if(s.end)h+='<div class="sp-doors"><a href="analyst.html">Meet the analyst →</a><a href="engineer.html">Meet the engineer →</a></div>';
