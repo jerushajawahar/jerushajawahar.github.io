@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet the engineer · Jerusha Jawahar</title>
+<meta name="description" content="Electronics and communication engineer with an MSc from the University of Nottingham: 5G O-RAN diagnostics, optical fibre sensing and IEEE-published signal processing research.">
+<meta property="og:title" content="Meet the engineer · Jerusha Jawahar">
+<meta property="og:description" content="5G O-RAN diagnostics, optical fibre sensing and IEEE-published signal processing research.">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a studio-grade personal site; calm grey ground, playful moments.
+   IDEA: her career as a signal: fibres, light rings and data blocks that drift, a blue ribbon that carries the story.
+   PICTURE: a live 3D cluster of fibres, rings and blocks in a rounded dark stage you can push with the pointer.
+   COLOUR and TYPE: pale grey #eef0f4, ink #0d0d12, cobalt #2340f5, one lime spark; Inter Tight display, Inter text.
+   LAYOUT: floating pill header; hero stage; ribbon; play card; huge Featured Work grid; dark story; shapes contact; dark case pages. */
+:root{color-scheme:light;--bg:#eef0f4;--ink:#0d0d12;--soft:#5c5f6b;--line:#d9dbe2;--panel:#ffffff;--tint:#e3e6ee;--sig:#2340f5;--sigink:#fff;--lime:#d7ff3d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-.035em;margin:0;text-wrap:balance;font-weight:500}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+/* header */
+.hd{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,3vw,40px);pointer-events:none}
+.hd>*{pointer-events:auto}
+.mark{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 8px;border-radius:999px;background:#fff;box-shadow:0 2px 14px rgba(13,13,18,.08);font:600 15px 'Inter Tight',Inter,sans-serif;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;color:var(--ink)}.mark::before{content:'';width:32px;height:32px;border-radius:50%;background:var(--sig) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z' fill='%23d7ff3d'/%3E%3C/svg%3E") center/22px no-repeat}
+.pills{display:flex;gap:8px;align-items:center;position:relative}
+.pill{white-space:nowrap;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:600 13px Inter;letter-spacing:.04em;cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-decoration:none;transition:background .25s,color .25s,transform .2s}
+.pill:hover{transform:translateY(-1px)}
+.pill.dk{background:#0d0d12;color:#fff}.pill.dk:hover{background:var(--sig)}
+.pill.lt{background:#fff;color:#0d0d12}
+.pill i{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+.menu{position:absolute;top:52px;right:0;width:280px;background:#fff;border-radius:22px;padding:10px;box-shadow:0 24px 60px rgba(13,13,18,.18);display:none}
+.menu.open{display:block}
+.menu a{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 14px;border-radius:14px;text-decoration:none;font:500 15px Inter;color:#0d0d12}
+.menu a:hover{background:var(--bg)}
+.menu .em{margin-top:8px;background:var(--bg);border-radius:16px;padding:14px}
+.menu .em p{font:500 20px 'Inter Tight',Inter,sans-serif;line-height:1.15}
+.menu .em button{margin-top:10px;width:100%;min-height:42px;border-radius:999px;border:0;background:#0d0d12;color:#fff;font:600 13px Inter;cursor:pointer}
+.spark{position:fixed;right:10px;top:50%;z-index:41;width:22px;height:22px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font:700 14px Inter;color:#0d0d12}
+/* loader */
+#ld{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:opacity .45s ease,visibility .45s}
+#ld.off{opacity:0;visibility:hidden}
+#ld .J{position:relative;width:120px;height:150px}
+#ld .J b{position:absolute;background:#fff}
+#ld .J b:nth-child(1){left:62px;top:0;width:38px;height:118px;animation:jy .8s ease both}
+#ld .J b:nth-child(2){left:10px;top:112px;width:90px;height:38px;animation:jx .8s .1s ease both}
+#ld .J b:nth-child(3){left:10px;top:80px;width:36px;height:70px;animation:jy .8s .2s ease both}
+@keyframes jy{from{transform:scaleY(0);transform-origin:top}}@keyframes jx{from{transform:scaleX(0);transform-origin:right}}
+/* hero */
+.hero{padding-top:96px}
+.intro{width:100%;margin-top:clamp(48px,6vw,88px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;margin-bottom:32px}
+.intro p{font:500 clamp(20px,2vw,26px)/1.25 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}
+.intro .tagl{max-width:20ch;font:500 clamp(36px,5vw,76px)/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.04em}.intro .tsub{font:400 17px/1.45 Inter,sans-serif;letter-spacing:0;color:var(--soft);margin-top:18px;max-width:60ch}
+.intro small{font-size:13px;color:var(--soft)}
+.stage{position:relative;height:min(74vh,720px);min-height:420px;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#1b1d2a 0%,#07080c 70%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stl{position:absolute;left:24px;top:22px;color:#fff;font:500 clamp(22px,2.4vw,34px) 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;height:1.2em}.stl span{position:absolute;left:0;top:0;white-space:nowrap;transition:opacity .6s}.stb{position:absolute;right:20px;top:18px}
+.stage .cap{position:absolute;left:24px;bottom:22px;color:#fff;font:500 15px Inter;opacity:.8;max-width:30ch}
+.rule{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;font:600 12px Inter;letter-spacing:.12em;color:var(--soft)}
+.rule span{font-size:18px;font-weight:400;color:var(--ink)}
+/* ribbon */
+.ribbonwrap{position:relative}
+.ribbon{position:absolute;left:0;top:-140px;width:100%;height:calc(100% + 260px);pointer-events:none;z-index:0;overflow:visible}
+.ribbon path{fill:none;stroke:var(--sig);stroke-width:34;stroke-linecap:round;stroke-linejoin:round}
+.approach{position:relative;z-index:1;padding:clamp(80px,10vw,150px) 0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.approach h2{font-size:clamp(40px,5.4vw,80px);line-height:.95}
+.approach .txt{background:#fff;border-radius:24px;padding:clamp(22px,2.6vw,34px)}.approach .txt p{font-size:18px;color:var(--soft);max-width:56ch}
+.abc{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 0}.ab{background:#fff;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:6px}.ab small{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sig)}.ab b{font:500 24px/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em}.ab span{font-size:14px;color:var(--soft)}
+.tag{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 14px;font:600 12px Inter;letter-spacing:.1em;margin-bottom:22px}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--sig)}
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:40px 0 0}
+.stat{background:#fff;border-radius:22px;padding:24px}
+.tkh{position:relative;z-index:1;margin:56px 0 0}.tkh .tag{margin:0}.tk{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}.tkc{background:#fff;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:8px}.tkc small{font:600 12px Inter,sans-serif;color:var(--sig);letter-spacing:.1em}.tkc h3{font-size:24px;line-height:1.1}.tkc p{font-size:14px;color:var(--soft)}.tkt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tkt span{font:500 12.5px Inter,sans-serif;padding:6px 10px;border-radius:999px;background:var(--bg);color:var(--ink)}.tkc:nth-child(3) .tkt span{background:#e3e7ff}.tkx{position:relative;z-index:1;margin-top:12px;font-size:14px;color:var(--soft);background:#fff;border-radius:16px;padding:14px 20px;display:inline-block}
+.stat b{display:block;font:500 clamp(40px,4.4vw,64px)/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.04em}
+.stat span{font-size:14px;color:var(--soft)}
+/* play card */
+.play{position:relative;z-index:1;margin-top:clamp(60px,8vw,120px);border-radius:28px;overflow:hidden;height:min(70vh,640px);min-height:380px;background:#0b0c12;transform-origin:center;will-change:transform;display:block;text-decoration:none;color:#fff}
+.play canvas{position:absolute;inset:0;width:100%;height:100%}
+.play .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,28px);font:500 clamp(48px,8vw,120px)/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.04em}
+.play .btn{width:clamp(80px,9vw,128px);height:clamp(52px,5.6vw,78px);border-radius:999px;background:#fff;display:grid;place-items:center}
+.play .btn::after{content:"";border-left:22px solid #0d0d12;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.play small{position:absolute;left:24px;bottom:22px;font-size:15px;opacity:.8}
+/* featured work */
+.fw{padding:clamp(80px,10vw,150px) 0 40px}
+.fwh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.fwh h2{font-size:clamp(52px,9vw,140px);line-height:.9}
+.fwh p{max-width:34ch;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#fff;font:600 13px Inter;cursor:pointer}
+.filters button[aria-pressed=true]{background:#0d0d12;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px) clamp(16px,2vw,28px)}
+.card{display:block;text-decoration:none;color:inherit}
+.thumb{aspect-ratio:16/10;border-radius:22px;overflow:hidden;position:relative;background:#0b0c12}
+.thumb>*{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .thumb>*{transform:scale(1.05)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cmeta{padding:14px 2px 0}
+.cmeta small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.cmeta h3{font-size:clamp(22px,2vw,28px);margin-top:4px;display:flex;align-items:center;gap:10px}
+.cmeta h3::before{content:"→";width:0;overflow:hidden;transition:width .3s;color:var(--sig)}
+.card:hover .cmeta h3::before{width:26px}
+/* generated thumbs */
+.tg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8%}
+.tg .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.tg .n{background:#1c1f2c;color:#fff;border-radius:12px;padding:12px 14px;font:600 14px Inter}
+.tg .n.h{background:var(--sig)}
+.tg .ar{color:var(--lime);font-weight:700}
+.tg .bars{display:flex;gap:10px;align-items:flex-end;height:70%}
+.tg .bars i{width:34px;border-radius:8px 8px 4px 4px;background:var(--sig)}
+.tg .bars i:nth-child(even){background:#fff}
+/* story */
+.story{background:#07080c;color:#f3f4f8;margin-top:clamp(80px,10vw,140px);padding:clamp(80px,10vw,140px) 0;overflow:hidden}
+.marq{white-space:nowrap;font:500 clamp(64px,12vw,190px)/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.05em;will-change:transform}
+.marq.b{color:transparent;-webkit-text-stroke:1.5px #f3f4f8}
+.chs{margin-top:clamp(56px,7vw,100px);border-top:1px solid #23252f}
+.chr{border-bottom:1px solid #23252f}
+.chr button{width:100%;background:none;border:0;color:inherit;display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:20px;align-items:center;text-align:left;padding:26px 0;cursor:pointer;font:inherit;min-height:44px}
+.chr .y{font:500 15px Inter;color:#9a9db0}
+.chr .t{font:500 clamp(24px,3vw,40px)/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em}
+.chr .pl{font-size:28px;color:var(--lime);transition:transform .3s}
+.chr[data-open=true] .pl{transform:rotate(45deg)}
+.chr .bd{display:none;grid-template-columns:140px minmax(0,1fr);gap:20px;padding:0 0 30px}
+.chr[data-open=true] .bd{display:grid}
+.chr .bd div{color:#b9bccb;max-width:70ch}
+.chr .bd ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px}
+/* contact */
+.contact{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;padding:120px 16px 0}
+.contact canvas{position:absolute;inset:0;width:100%;height:100%}
+.contact .in{position:relative;z-index:1;pointer-events:none}
+.contact small{font:600 12px Inter;letter-spacing:.14em;color:var(--soft)}
+.contact h2{font-size:clamp(60px,11vw,170px);line-height:.92;margin-top:14px}
+.contact .acts{margin-top:28px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;pointer-events:auto}
+.foot{background:#fff;padding:48px clamp(16px,3vw,40px) 0}
+.foot .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;font-size:15px}
+.foot .cols b{display:block;font-size:13px;color:var(--soft);font-weight:500;margin-bottom:6px}
+.nextbar{background:#0d0d12;color:#fff;margin-top:48px;padding:28px clamp(16px,3vw,40px);display:flex;justify-content:space-between;align-items:end;gap:20px;text-decoration:none}
+.nextbar small{display:block;font-size:11px;letter-spacing:.12em;opacity:.7;margin-bottom:10px}
+.nextbar b{font:500 clamp(28px,4vw,48px) 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em}
+.nextbar span{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.1em}
+.nextbar span i{width:80px;height:2px;background:#333;position:relative}.nextbar span i::after{content:"";position:absolute;inset:0 60% 0 0;background:var(--lime)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px Inter;text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.fill{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}.reveal.seen{opacity:1;transform:none}
+#case{display:none}
+.casemode #case{display:block}
+.casemode header.hero,.casemode main{display:none}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none;color:var(--sig)}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}
+.meta small{display:block;color:var(--soft);font-size:13px}.meta b{font-family:'Inter Tight',Inter,sans-serif;font-size:18px}
+.viz{margin-top:36px;background:var(--panel);border-radius:28px;padding:clamp(20px,3vw,40px)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:48px}
+.cgrid h3{font-size:24px;margin-bottom:12px}
+.cgrid p,.cgrid li{color:var(--soft)}
+.cgrid ol{margin:0;padding-left:22px;display:grid;gap:10px}
+.note{margin-top:40px;border-radius:20px;background:var(--tint);padding:20px 24px;font-size:15px}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;border-top:1px solid var(--line);padding-top:24px}
+.pn a{text-decoration:none;font-weight:600;min-height:44px;display:flex;flex-direction:column}.pn small{color:var(--soft);font-weight:500}
+.vflow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.vbox{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;font-weight:600}
+.vbox.hot{background:var(--sig);color:#fff;border-color:var(--sig)}
+.varr{color:var(--sig);font-weight:700}
+.quad{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:10px;font-size:15px}
+.quad div{background:var(--bg);border-radius:14px;padding:16px;border:1.5px solid var(--line)}
+.quad .h{background:none;border:0;font-weight:700;padding:8px}
+.star{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:640px;margin:0 auto;text-align:center}
+.star div{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:16px 8px;font-weight:600;font-size:15px}
+.star .f{background:var(--sig);color:#fff;border-color:var(--sig)}
+.bars{display:grid;gap:14px}.bars div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;font-weight:600}
+.bars i{display:block;height:34px;border-radius:10px;background:var(--sig)}
+.px{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;width:min(300px,70vw);aspect-ratio:1}.star div:empty{visibility:hidden}
+.px span{border-radius:2px}
+@media(max-width:760px){.meta,.cgrid{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:100px minmax(0,1fr)}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:20px}
+.gal figure{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.gal button{border:0;padding:0;background:#fff;cursor:zoom-in;display:block}
+.gal img{width:100%;height:200px;object-fit:contain;display:block;background:#fff}
+.gal figcaption{padding:12px 14px;font-size:14px;color:var(--soft)}
+.sec{margin-top:56px}.sec>h3{font-size:26px}
+.cmp{position:relative;max-width:760px;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#000}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{clip-path:inset(0 50% 0 0)}
+.cmp .line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;pointer-events:none}
+.cmp span{position:absolute;top:12px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.fc{display:flex;flex-direction:column;align-items:center;gap:0;max-width:560px;margin:24px auto 0}.fc .st{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;text-align:center}.fc .st b{display:block;font-family:'Inter Tight',Inter,sans-serif;font-size:17px}.fc .st small{color:var(--soft);font-size:14px}.fc .st.io{background:var(--sig);color:#fff;border-color:var(--sig)}.fc .st.io small{color:#e3e7ff}.fc .ar{color:var(--sig);font-weight:700;line-height:1;padding:6px 0}.fc .dec{width:240px;aspect-ratio:2/1;display:grid;place-items:center;text-align:center;background:var(--tint);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);font-weight:600;font-size:15px;padding:0 40px}.fc .loop{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:14px;font-weight:600;margin-top:6px}.fc .loop span{background:var(--panel);border-radius:999px;padding:6px 12px}
+.chart svg{width:100%;height:280px;display:block}
+.chart text{font:12px Inter,sans-serif;fill:var(--soft)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}.tbl th:first-child,.tbl td:first-child{text-align:left}
+dialog#lb{border:0;border-radius:18px;padding:0;max-width:min(1000px,94vw);background:#fff}
+dialog#lb img{display:block;max-width:100%;max-height:80vh}
+dialog#lb p{padding:12px 16px;margin:0;font-size:14px;color:#333}
+dialog#lb button{position:absolute;top:8px;right:8px;min-height:40px;min-width:40px;border-radius:999px;border:0;background:#10131a;color:#fff;font-weight:700;cursor:pointer}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+
+/* case page, dark */
+#case{--bg:#eef0f4;--ink:#0d0d12;--soft:#5c5f6b;--line:#d9dbe2;--panel:#ffffff;--tint:#e3e6ee;background:var(--bg);color:var(--ink);min-height:100vh;padding:110px clamp(16px,3vw,40px) 0}
+#case .in{max-width:1240px;margin:0 auto}
+#case .back{display:inline-flex;min-height:44px;align-items:center;padding:0 18px;border-radius:999px;background:#0d0d12;color:#fff;font:600 13px Inter;text-decoration:none}
+#case h1{font-size:clamp(44px,7vw,104px);line-height:.95;color:var(--ink)}#case h1::after{content:'.';color:var(--sig)}
+#case .label{color:var(--soft);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+#case .lead{font-size:20px;color:var(--soft);max-width:60ch;margin-top:18px}
+#case .gal{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:12px}
+#case .gal figure{flex:0 0 min(420px,80vw);scroll-snap-align:start}
+#case .gal img{height:280px}
+#case .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:64px 0 0;padding:0 0 56px;border:0;background:none}#case .pn a{background:#0d0d12;color:#fff;border-radius:22px;padding:24px 28px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;text-decoration:none;transition:transform .3s}#case .pn a:hover{transform:translateY(-3px)}#case .pn a.nx{background:var(--sig);text-align:right}#case .pn small{font:600 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#a9acbb}#case .pn a.nx small{color:#dfe3ff}@media(max-width:700px){#case .pn{grid-template-columns:minmax(0,1fr)}}
+#case .pn a{font:500 clamp(20px,2.2vw,30px)/1.15 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}
+#case .note{background:var(--tint)}
+.lab{margin-top:32px;background:var(--tint);border-radius:24px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.fibre{height:22px;border-radius:999px;background:var(--line);overflow:hidden}
+.fibre i{display:block;height:100%;background:var(--sig);border-radius:999px;transition:width .2s}
+.big{font:500 clamp(48px,6vw,80px)/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.04em;color:var(--sig)}
+input[type=range]{width:100%;accent-color:var(--sig);height:44px}
+.casemode main,.casemode .contact,.casemode .foot{display:none}
+
+/* eyebrow thread */
+.eb{display:inline-flex;align-items:center;gap:10px;font:600 12px Inter;letter-spacing:.14em;color:var(--soft);margin-bottom:18px}
+.eb b{color:var(--sig);font-weight:700}
+.story .eb{color:#9a9db0}
+/* summary strip */
+.sum{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,2fr);gap:12px;margin-top:0}
+.sumcard{background:#fff;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.who{flex-direction:row;align-items:center;gap:18px}
+.mono{flex:0 0 auto;width:112px;height:112px;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--sig);border-radius:50%;background:var(--sig);color:#fff;display:grid;place-items:center;font:600 30px 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;overflow:hidden}
+.mono img{width:100%;height:100%;object-fit:cover}
+.who h3{font-size:26px;white-space:nowrap}.who p{font-size:14px;color:var(--soft);margin-top:4px}
+.visa{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:var(--bg);border-radius:999px;padding:6px 12px;font:600 12px Inter}
+.openrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}.openrow small{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}.roles{display:flex;flex-wrap:wrap;gap:6px}.roles span{font:600 11.5px Inter,sans-serif;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.visa i{width:8px;height:8px;border-radius:50%;background:#1fbf6a}
+.proofs{margin-bottom:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.proofs div{border-left:2px solid var(--sig);padding-left:12px}
+.proofs b{display:block;font:500 28px/1.05 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em}
+.proofs span{font-size:13px;color:var(--soft)}
+.ctas{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.ctas .btn{min-height:44px;padding:0 18px;font-size:14px}
+/* results strip */
+.res{margin-top:28px;background:#0d0d12;color:#fff;border-radius:24px;padding:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:20px;align-items:end}
+.res b{display:block;font:500 clamp(28px,3.2vw,44px)/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;color:#fff}
+.res span{font-size:13px;color:#a9acbb}
+.res p{font-size:15px;color:#d8dae3;border-left:2px solid var(--lime);padding-left:14px}
+/* dashboard mock */
+.cov{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dash{position:absolute;inset:0;background:#f6f7fa;display:grid;grid-template-rows:auto auto 1fr;gap:4%;padding:5%;font-family:Inter,sans-serif}
+.dash .top{display:flex;justify-content:space-between;align-items:center;font:600 clamp(10px,1.1vw,14px) Inter;color:#0d0d12}
+.dash .top em{font-style:normal;font-weight:500;font-size:.8em;color:#7b7f8c;background:#fff;border-radius:999px;padding:3px 8px}
+.dash .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:3%}
+.dash .kp div{background:#fff;border-radius:10px;padding:6% 8%;box-shadow:0 1px 0 #e4e6ec}
+.dash .kp small{display:block;font-size:clamp(8px,.8vw,11px);color:#7b7f8c}
+.dash .kp b{font:600 clamp(14px,1.8vw,24px) 'Inter Tight',Inter,sans-serif;color:#0d0d12}
+.dash .ch{display:grid;grid-template-columns:1.4fr 1fr;gap:3%;min-height:0}
+.dash .ch>div{background:#fff;border-radius:10px;padding:5%;display:flex;align-items:flex-end;gap:5%;min-height:0;position:relative}
+.dash .ch i{flex:1;background:#2340f5;border-radius:4px 4px 2px 2px}
+.dash .ch i.o{background:#c9cfff}
+.dash .ch svg{position:absolute;inset:10%;width:80%;height:80%}
+.dash .note{position:absolute;right:8px;bottom:6px;font-size:10px;color:#7b7f8c}
+/* bento grid */
+.grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+.card{grid-column:span 6}
+.card.w7{grid-column:span 7}.card.w5{grid-column:span 5}.card.w12{grid-column:span 12}
+.card.w12 .thumb{aspect-ratio:21/8}.xcard{grid-column:span 12;display:flex;justify-content:space-between;align-items:center;gap:20px;background:#0d0d12;color:#fff;border-radius:22px;padding:28px 32px;text-decoration:none}.xcard small{display:block;font:600 11px Inter,sans-serif;letter-spacing:.12em;color:#a9acbb;margin-bottom:6px}.xcard b{font:500 clamp(24px,3vw,40px) 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em}.xcard span{width:56px;height:56px;border-radius:50%;background:var(--lime);color:#0d0d12;display:grid;place-items:center;font-size:24px;flex:0 0 auto;transition:transform .3s}.xcard:hover span{transform:translateX(6px)}.card.w5 .thumb{aspect-ratio:auto;height:calc(100% - 78px);min-height:240px}
+/* horizontal story */
+.hs{position:relative}
+.hs .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.track{display:flex;gap:20px;padding:0 clamp(16px,3vw,40px);will-change:transform}
+.chc{flex:0 0 min(440px,82vw);min-height:min(62vh,520px);background:#14161f;border:1px solid #23252f;border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.chc .y{font:600 13px Inter;letter-spacing:.1em;color:var(--lime)}
+.chc h3{font-size:clamp(26px,2.6vw,36px);line-height:1.05;color:#fff}
+.chc .rl{color:#fff;font-weight:600;font-size:15px}
+.chc ul{margin:0;padding-left:18px;color:#b9bccb;display:grid;gap:8px;font-size:15px}
+.chc .n{margin-top:auto;font:500 72px/1 'Inter Tight',Inter,sans-serif;color:#23252f;letter-spacing:-.05em}
+.chc.now{background:var(--sig);border-color:var(--sig)}.chc.now ul{color:#e3e7ff}.chc.now .n{color:rgba(255,255,255,.25)}.chc.now .y{color:#fff}
+.hsbar{position:absolute;left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);bottom:32px;height:2px;background:#23252f}.hsbar i{display:block;height:100%;width:0;background:var(--lime)}
+/* split heading reveal */
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.split.seen .w>span{transform:none}
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--sig);transition:width .25s,height .25s,margin .25s,background .25s;display:grid;place-items:center;font:600 12px Inter;color:#fff;letter-spacing:.06em}
+.cur.v{width:84px;height:84px;margin:-42px 0 0 -42px}
+.cur.v::after{content:"VIEW"}
+/* wipe transition */
+#wipe{position:fixed;inset:0;z-index:99;background:var(--sig);transform:translateY(100%);pointer-events:none;visibility:hidden}#wipe.in,#wipe.out{visibility:visible}
+#wipe.in{transition:transform .32s cubic-bezier(.7,0,.3,1);transform:none}
+#wipe.out{transition:transform .32s cubic-bezier(.7,0,.3,1);transform:translateY(-100%)}
+/* case toc */
+.toc{position:sticky;top:78px;z-index:5;display:flex;gap:6px;overflow-x:auto;margin:28px 0 0;padding:8px;background:rgba(238,240,244,.92);backdrop-filter:blur(8px);border-radius:999px;scrollbar-width:none}
+.toc a{flex:0 0 auto;min-height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;font:600 13px Inter;text-decoration:none;color:var(--ink);background:#fff}
+.toc a.on{background:#0d0d12;color:#fff}
+@media(max-width:820px){.sum{grid-template-columns:minmax(0,1fr)}.proofs{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:minmax(0,1fr)}.card,.card.w7,.card.w5,.card.w12{grid-column:span 12}.card.w12 .thumb,.card.w5 .thumb{aspect-ratio:16/10;height:auto;min-height:0}.hs .pin{position:relative;height:auto;padding:40px 0 70px}.track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important}.chc{scroll-snap-align:start}.cur{display:none}}
+@media(hover:none){.cur{display:none}}
+@media(prefers-reduced-motion:reduce){.split .w>span{transform:none;transition:none}.cur{display:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}#ld .J b{animation:none}}
+@media(max-width:560px){.pills .pill.dk{display:none}.mark{font-size:14px}}
+@media(max-width:1100px) and (min-width:821px){.tk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}.who h3{white-space:normal}.who{flex-direction:column;align-items:flex-start}.mono{width:96px;height:96px}.visa{white-space:normal}.approach{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tk{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.chr button,.chr .bd{grid-template-columns:minmax(0,1fr)}.foot .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.lab{grid-template-columns:minmax(0,1fr)}.spark{display:none}}
+#story,#path,#play{display:none!important}
+</style>
+</head>
+<body>
+<div id="ld" aria-hidden="true"><div class="J"><b></b><b></b><b></b></div></div>
+
+<div id="wipe" aria-hidden="true"></div><div class="cur" id="cur" aria-hidden="true" style="transform:translate3d(-100px,-100px,0)"></div>
+<header class="hd">
+<a class="mark" href="index.html">Home</a>
+<div class="pills">
+<a class="pill dk" href="#contact">LET'S TALK <i></i></a>
+<button class="pill lt" id="mbtn" aria-expanded="false" aria-controls="menu">MENU ••</button>
+<nav class="menu" id="menu" aria-label="Main">
+<a href="index.html">Home <span>→</span></a><a href="analyst.html">Meet the analyst <span>→</span></a><a href="index.html#story">My story <span>→</span></a><a href="Jerusha_Jawahar_CV.docx" download="Jerusha_Jawahar_CV.docx" data-cv="docx">Download CV <span>↓</span></a><a href="#work">Projects <span>→</span></a><a href="#contact">Contact <span>→</span></a>
+<div class="em"><p>Hiring for IT support or electronics engineering?</p><button id="copy1">Copy my email</button></div>
+</nav>
+</div>
+</header>
+<span class="spark" aria-hidden="true">✳</span>
+
+<main id="home">
+<section class="hero wrap">
+<div class="sum" id="about">
+<div class="sumcard who"><div class="mono"><img src="img/jerusha.jpg" alt="Jerusha Jawahar"></div><div><h3>Jerusha Jawahar</h3><p>Electronics and communication engineer with an MSc in Electronic Communications and Computer Engineering from the University of Nottingham. Experience in 5G network diagnostics, optical fibre sensing and signal processing.</p><span class="visa"><i></i>Based in the UK · open to sponsored roles</span></div></div>
+<div class="sumcard"><div class="proofs">
+<div><b>IEEE</b><span>published research, ICOSEC 2022</span></div>
+<div><b>5G O-RAN</b><span>diagnostics at Wipro</span></div>
+<div><b>MSc</b><span>optical fibre sensing, Nottingham</span></div>
+</div><div class="openrow"><small>Open to</small><div class="roles"><span>IT support engineer</span><span>IT support analyst</span><span>Service desk / 1st-line support</span><span>Electronics engineer</span><span>Electronics test engineer</span><span>Graduate electronics engineer</span></div></div><div class="ctas"><a class="btn fill" href="#work">See my work</a><a class="btn" href="Jerusha_Jawahar_CV.docx" download="Jerusha_Jawahar_CV.docx" data-cv="docx">Download CV (PDF)</a><a class="btn" href="mailto:jerubeulah2000@gmail.com">Email me</a></div></div>
+</div>
+<div class="intro">
+<p class="split tagl">Measuring what you can’t see, and proving it works.</p>
+</div>
+<div class="stage" id="stage"><canvas id="three" aria-label="3D scene: pulses of light travel along a glowing optical fibre, lighting up rings labelled Signals, 5G O-RAN, Optical fibre, Sensors and Data"></canvas>
+<div class="stl"><span>One fibre, every signal</span></div>
+<p class="cap">Pulses of light travel through an optical fibre, a nod to my MSc research. Hover to speed them up.</p></div>
+<div class="rule"><span>+</span><span>+</span>SCROLL TO EXPLORE<span>+</span><span>+</span></div>
+</section>
+
+<div class="ribbonwrap wrap">
+<svg class="ribbon" id="ribbon" viewBox="0 0 1000 1400" preserveAspectRatio="none" aria-hidden="true"><path id="rpath" d="M1040 40 C 760 80, 640 200, 700 360 S 980 600, 760 760 S 120 760, 60 980 S 300 1300, 1040 1360"/></svg>
+<section class="approach">
+<div><span class="tag"><i></i>MY APPROACH</span><h2 class="split">Measure. Isolate. Test. Prove.</h2></div>
+<div class="txt"><p>I start by measuring a baseline before changing anything. Then I isolate one variable at a time, test it in a controlled way and repeat until the result holds. Whether it was diagnosing faults in a 5G Open RAN setup, polishing optical fibres to a target loss or tuning a noise-removal filter, the method stays the same, and every step is written down so someone else can repeat it.</p></div>
+</section>
+<p class="tkh"><span class="tag"><i></i>MY TOOLKIT</span></p><div class="tk reveal"><div class="tkc"><small>01</small><h3>Signal processing &amp; software</h3><p>Writing code that turns raw signals into answers.</p><div class="tkt"><span>MATLAB</span><span>Image processing</span><span>Anisotropic diffusion filtering</span><span>PSNR / SSIM evaluation</span><span>C</span><span>Core Java (OOP)</span><span>Python fundamentals</span><span>Data structures</span><span>Socket programming</span></div></div><div class="tkc"><small>02</small><h3>IT support &amp; networks</h3><p>Finding why systems and networks fail, step by step.</p><div class="tkt"><span>First-line IT support</span><span>ServiceNow</span><span>Active Directory</span><span>5G Open RAN (CU / DU)</span><span>Fault diagnostics</span><span>Root cause analysis</span><span>802.11 WLAN</span><span>Linux / UNIX</span><span>iperf</span><span>ping &amp; netstat</span><span>Selenium (trained)</span></div></div><div class="tkc"><small>03</small><h3>Photonics &amp; lab work</h3><p>Building sensors by hand and measuring them precisely.</p><div class="tkt"><span>Optical fibre side-polishing</span><span>Acrylic &amp; epoxy moulds</span><span>Layer-by-layer coating (DAR/TSPP)</span><span>Spectrometer measurements</span><span>Bend-loss testing</span><span>Refractive index sensing</span><span>Ammonia sensing</span><span>Lab documentation</span></div></div><div class="tkc"><small>04</small><h3>Research &amp; quality</h3><p>Making results repeatable and worth trusting.</p><div class="tkt"><span>Experimental design</span><span>Data analysis</span><span>IEEE publication</span><span>Conference presenting</span><span>Technical writing</span><span>Quality management (trained)</span><span>Lean (trained)</span><span>Azure Fundamentals (AZ-900)</span></div></div></div>
+<a class="play" id="play" href="index.html#story" aria-label="Play my story"><canvas id="pc"></canvas><span class="pl">PLAY <span class="btn" aria-hidden="true"></span> STORY</span><small>From signals in Chennai to sensors in Nottingham.</small></a>
+</div>
+
+<section class="fw wrap" id="work">
+<div class="fwh"><div><h2 class="split">Featured Work</h2></div><p>Research and engineering projects, from 5G networks to optical sensors.</p></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="story" id="story">
+<div class="marq" id="m1">FROM SIGNALS TO SYSTEMS · FROM SIGNALS TO SYSTEMS ·</div>
+<div class="marq b" id="m2">CHENNAI · NOTTINGHAM · DERBYSHIRE · CHENNAI · NOTTINGHAM ·</div>
+</section>
+<section class="story hs" id="path" style="margin-top:0;padding:0">
+<div class="pin"><div style="position:absolute;top:96px;left:clamp(16px,3vw,40px)"></div><div class="track" id="track"></div><div class="hsbar"><i id="hsb"></i></div></div>
+</section>
+</main>
+
+<section class="contact" id="contact">
+<canvas id="shapes" aria-hidden="true"></canvas>
+<div class="in">
+<small>IS YOUR TEAM READY FOR ITS NEXT SYSTEM?</small>
+<h2 class="split">Let's work together!</h2>
+<p style="margin-top:16px;font-size:16px;color:var(--soft)">Based in Derbyshire, UK · open to roles offering Skilled Worker visa sponsorship</p><div class="acts"><a class="btn fill" href="https://www.linkedin.com/in/jerusha-jawahar">LinkedIn</a><a class="btn" href="Jerusha_Jawahar_CV.docx" download="Jerusha_Jawahar_CV.docx" data-cv="docx" style="background:#fff;border-color:#fff">Download CV</a><button class="btn" id="copy2" style="background:#fff;border-color:#fff">Copy email</button></div>
+<p style="margin-top:14px;font-size:15px;color:var(--soft);pointer-events:auto">jerubeulah2000@gmail.com <span id="copied" aria-live="polite"></span></p>
+</div>
+</section>
+
+<section id="case" aria-live="polite"></section>
+
+<footer class="foot">
+<div class="cols">
+<div><b>Based in</b>Derbyshire<br>East Midlands, UK</div>
+<div><b>Connect</b><a href="https://www.linkedin.com/in/jerusha-jawahar">LinkedIn</a></div>
+<div><b>Email</b>jerubeulah2000@gmail.com</div>
+<div><b>Looking for</b>IT support and electronics engineering roles, with visa sponsorship<br><a href="Jerusha_Jawahar_CV.docx" download="Jerusha_Jawahar_CV.docx" data-cv="docx">Download CV</a> · <a href="cv.html">Printable CV</a></div>
+</div>
+<p style="margin-top:32px;font-size:13px;color:var(--soft)">© 2026 Jerusha Jawahar</p>
+<a class="nextbar" href="analyst.html"><div><small>THE OTHER SIDE OF ME</small><b>MEET THE ANALYST</b></div><span>NEXT PAGE <i></i></span></a>
+</footer>
+
+<dialog id="lb" style="border:0;border-radius:18px;padding:0;max-width:min(1000px,94vw)"><button id="lbx" aria-label="Close" style="position:absolute;top:8px;right:8px;min-width:40px;min-height:40px;border-radius:999px;border:0;background:#0d0d12;color:#fff;cursor:pointer">×</button><img id="lbimg" alt="" style="display:block;max-width:100%;max-height:80vh"><p id="lbcap" style="padding:12px 16px;font-size:14px"></p></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ld=$('#ld');const hideLd=()=>ld.classList.add('off');const wp=$('#wipe');const flash=cb=>{if(reduce){cb();return}wp.className='in';setTimeout(()=>{cb();wp.className='out';setTimeout(()=>{wp.className=''},340)},330)};
+setTimeout(hideLd,reduce?0:900);
+
+/* menu */
+const mb=$('#mbtn'),mn=$('#menu');mb.addEventListener('click',()=>{const o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'CLOSE ×':'MENU ••'});
+mn.addEventListener('click',e=>{if(e.target.closest('a')){mn.classList.remove('open');mb.setAttribute('aria-expanded',false);mb.textContent='MENU ••'}});
+const copy=async()=>{try{await navigator.clipboard.writeText('jerubeulah2000@gmail.com');$('#copied').textContent='· copied'}catch(e){$('#copied').textContent='· copy blocked, address shown'}};
+$('#copy1').addEventListener('click',copy);$('#copy2').addEventListener('click',copy);
+
+/* three hero */
+const flat=()=>{const old=$('#three');const cv=old.cloneNode();old.replaceWith(cv);const x=cv.getContext('2d');let W,H;const sz=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*2;cv.height=H*2};sz();new ResizeObserver(sz).observe(cv);
+ const cols=['#2340f5','#f2f3f7','#2a2c36'];const Q=Array.from({length:26},(_,i)=>({x:W/2+(Math.random()-.5)*W*.5,y:H/2+(Math.random()-.5)*H*.5,vx:0,vy:0,k:i%3,c:cols[i%3],a:Math.random()*6,r:22+Math.random()*16}));const m={x:-999,y:-999};
+ cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});cv.addEventListener('pointerleave',()=>{m.x=m.y=-999});
+ const f=()=>{x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,W,H);for(const p of Q){p.vx+=(W/2-p.x)*.0015;p.vy+=(H/2-p.y)*.0015;const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);if(d<140){p.vx+=dx/d*3;p.vy+=dy/d*3}}
+  for(let i=0;i<Q.length;i++)for(let j=i+1;j<Q.length;j++){const a=Q[i],b=Q[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),mm=a.r+b.r;if(d<mm&&d>0){const o=(mm-d)/2/d*.5;a.vx-=dx*o;a.vy-=dy*o;b.vx+=dx*o;b.vy+=dy*o}}
+  for(const p of Q){p.vx*=.88;p.vy*=.88;p.x+=p.vx;p.y+=p.vy;p.a+=p.vx*.01;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.strokeStyle=p.c;x.beginPath();
+   if(p.k===0){x.roundRect(-p.r*.35,-p.r*1.3,p.r*.7,p.r*2.6,p.r*.35);x.fill()}else if(p.k===1){x.lineWidth=p.r*.4;x.arc(0,0,p.r*.7,0,7);x.stroke()}else{x.roundRect(-p.r*.7,-p.r*.7,p.r*1.4,p.r*1.4,6);x.fill()}x.restore()}
+  if(!reduce)requestAnimationFrame(f)};f()};
+const startThree=()=>{const cv=$('#three');if(!window.THREE){flat();return}let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!(innerWidth<700),alpha:true});if(!R.getContext())throw 0}catch(err){flat();return}
+ const mob=innerWidth<700;R.setPixelRatio(Math.min(devicePixelRatio,mob?1.5:2));const S=new THREE.Scene();const G=new THREE.Group();S.add(G);const C=new THREE.PerspectiveCamera(35,1,.1,100);
+ S.add(new THREE.HemisphereLight(0xffffff,0x202030,.9));const dl=new THREE.DirectionalLight(0xffffff,1);dl.position.set(5,9,10);S.add(dl);
+ const label=(text)=>{const c=document.createElement('canvas'),x=c.getContext('2d');const sz=46,pad=24;x.font=`600 ${sz}px Inter, sans-serif`;const w=Math.ceil(x.measureText(text).width)+pad*2,h=sz+pad*1.4;c.width=w;c.height=h;x.font=`600 ${sz}px Inter, sans-serif`;x.fillStyle='rgba(255,255,255,.95)';const r=h/2;x.beginPath();x.moveTo(r,0);x.arcTo(w,0,w,h,r);x.arcTo(w,h,0,h,r);x.arcTo(0,h,0,0,r);x.arcTo(0,0,w,0,r);x.fill();x.fillStyle='#0d0d12';x.textBaseline='middle';x.fillText(text,pad,h/2+2);const t=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));s.scale.set(w/h*.55,.55,1);return s};
+ const curve=new THREE.CatmullRomCurve3([[-6.5,-1.4,0],[-4.5,1.5,-1],[-2.4,-1,1],[0,1.4,0],[2.2,-1.1,-1],[4.3,1.1,.6],[6.5,-.3,0]].map(p=>new THREE.Vector3(...p)));
+ G.add(new THREE.Mesh(new THREE.TubeGeometry(curve,200,.17,16,false),new THREE.MeshStandardMaterial({color:0x8aa0ff,roughness:.1,metalness:.1,transparent:true,opacity:.28})));
+ G.add(new THREE.Mesh(new THREE.TubeGeometry(curve,200,.05,8,false),new THREE.MeshBasicMaterial({color:0x5a72ff})));
+ const stops=[['Signals',.1],['5G O-RAN',.3],['Optical fibre',.5],['Sensors',.69],['Data',.88]];
+ const rings=stops.map(([t,u])=>{const p=curve.getPoint(u);const r=new THREE.Mesh(new THREE.TorusGeometry(.44,.08,12,40),new THREE.MeshBasicMaterial({color:0x3a3e50}));r.position.copy(p);r.lookAt(p.clone().add(curve.getTangent(u)));G.add(r);const l=label(t);l.position.copy(p).add(new THREE.Vector3(0,p.y>0?.95:-.95,0));G.add(l);return{r,u,glow:0}});
+ const pulses=Array.from({length:4},(_,i)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.16,16,16),new THREE.MeshBasicMaterial({color:0xd7ff3d}));m.add(new THREE.Mesh(new THREE.SphereGeometry(.34,16,16),new THREE.MeshBasicMaterial({color:0xd7ff3d,transparent:true,opacity:.25})));G.add(m);return{m,u:i/4}});
+ let px=0,py=0,hov=false;cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();px=(e.clientX-r.left)/r.width*2-1;py=-(e.clientY-r.top)/r.height*2+1;hov=true});cv.addEventListener('pointerleave',()=>{px=py=0;hov=false});
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;const z=Math.max(14.5,14.4/(2*Math.tan(17.5*Math.PI/180)*C.aspect));C.position.set(0,.3,z);C.lookAt(0,0,0);C.updateProjectionMatrix()};new ResizeObserver(size).observe(cv);size();
+ let vis=true;new IntersectionObserver(es=>{const was=vis;vis=es[0].isIntersecting;cv.style.visibility=vis?'':'hidden';if(vis&&!was)requestAnimationFrame(loop)}).observe($('#stage'));
+ let sp=1,last=0;const step=dt=>{sp+=((hov?3:1)-sp)*.05;G.rotation.y+=((px*.22+Math.min(1,scrollY/innerHeight)*.3)-G.rotation.y)*.06;G.rotation.x+=((-py*.1)-G.rotation.x)*.06;
+  pulses.forEach(p=>{p.u=(p.u+dt*.00008*sp)%1;p.m.position.copy(curve.getPoint(p.u));rings.forEach(r=>{if(Math.abs(r.u-p.u)<.014)r.glow=1})});
+  rings.forEach(r=>{r.glow*=.95;r.r.material.color.setHex(r.glow>.25?0xd7ff3d:0x3a3e50);r.r.scale.setScalar(1+r.glow*.45)})};
+ const loop=t=>{if(!vis)return;const dt=last?Math.min(50,t-last):16;last=t;step(dt);R.render(S,C);requestAnimationFrame(loop)};
+ if(reduce){pulses.forEach((p,i)=>p.m.position.copy(curve.getPoint(i/4)));R.render(S,C);return}requestAnimationFrame(loop)};
+startThree();
+
+/* ribbon draw on scroll */
+const rp=$('#rpath');const rw=$('.ribbonwrap');let RL=0;try{RL=rp.getTotalLength();rp.style.strokeDasharray=RL;rp.style.strokeDashoffset=RL}catch(e){}
+/* play card + marquees + ribbon */
+const play=$('#play'),m1=$('#m1'),m2=$('#m2');
+const onScroll=()=>{const vh=innerHeight;const r=rw.getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh*.9-r.top)/(r.height+vh*.2)));if(RL)rp.style.strokeDashoffset=reduce?0:RL*(1-p);
+ const pr=play.getBoundingClientRect();const k=Math.min(1,Math.max(0,1-(pr.top/vh)));play.style.transform=reduce?'none':`scale(${.86+.14*k})`;
+ const sr=$('#story').getBoundingClientRect();const t=-sr.top;if(!reduce){m1.style.transform=`translateX(${-t*.4}px)`;m2.style.transform=`translateX(${t*.3-400}px)`}};
+let sq=false;const onAny=()=>{if(sq)return;sq=true;requestAnimationFrame(()=>{sq=false;onScroll();hdTone();scrollHS()})};addEventListener('scroll',onAny,{passive:true});onScroll();
+const hdr=$('.hd');const darkEls=()=>[$('#stage'),$('#play'),$('#story'),$('#path'),$('.nextbar')];const hdTone=()=>{const y=40;hdr.classList.toggle('dk',!document.body.classList.contains('casemode')&&darkEls().some(e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.top<y&&r.bottom>y&&r.left<120}))};hdTone();
+
+/* play card animation: signal waves */
+const pc=$('#pc'),px=pc.getContext('2d');const drawPC=t=>{const w=pc.clientWidth,h=pc.clientHeight;const D=Math.min(devicePixelRatio,1.5);if(pc.width!==Math.round(w*D)){pc.width=Math.round(w*D);pc.height=Math.round(h*D)}px.setTransform(D,0,0,D,0,0);px.clearRect(0,0,w,h);
+ const cols=['#2340f5','#5a72ff','#d7ff3d','#ffffff'];for(let k=0;k<4;k++){px.beginPath();px.lineWidth=k===2?2:3;px.strokeStyle=cols[k];px.globalAlpha=k===3?.25:.85;for(let x=0;x<=w;x+=6){const y=h/2+Math.sin(x/(60+k*25)+t/900*(1+k*.3))*(40+k*22)*Math.sin(x/w*Math.PI);x?px.lineTo(x,y):px.moveTo(x,y)}px.stroke()}px.globalAlpha=1};
+let pcOn=false;new IntersectionObserver(es=>{const was=pcOn;pcOn=es[0].isIntersecting;if(pcOn&&!was&&!reduce)requestAnimationFrame(pcl)}).observe(pc);const pcl=t=>{drawPC(reduce?0:t);if(pcOn&&!reduce)requestAnimationFrame(pcl)};requestAnimationFrame(t=>drawPC(0));
+
+/* reveal + counters */
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');rv.unobserve(e.target)}}),{threshold:.15});$$('.reveal').forEach(x=>rv.observe(x));
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.count,pre=el.dataset.pre||'',suf=el.dataset.suf||'';co.unobserve(el);if(reduce){el.textContent=pre+n+suf;return}const t0=performance.now();const tk=t=>{const q=Math.min(1,(t-t0)/1400);el.textContent=pre+Math.round(n*(1-(1-q)**3))+suf;if(q<1)requestAnimationFrame(tk)};requestAnimationFrame(tk)}),{threshold:.5});$$('[data-count]').forEach(x=>co.observe(x));
+
+/* case studies */
+const V={
+ flow:(a,hot)=>`<div class="vflow">${a.map((x,i)=>`${i?'<span class="varr" aria-hidden="true">→</span>':''}<span class="vbox${i===hot?' hot':''}">${x}</span>`).join('')}</div>`,
+ quad:()=>`<div class="quad"><span class="h"></span><span class="h">Sent on time</span><span class="h">Sent late</span><span class="h">Raised on time</span><div>On track from start to finish</div><div>Request was fine, the delay came later in sampling</div><span class="h">Raised late</span><div>Team caught up, but started behind</div><div>Late at both milestones: start the conversation here</div></div><p style="font-size:14px;color:var(--soft);margin-top:14px">Two milestones turn one vague "late" into four different stories. Dates show where to look, not the cause on their own.</p>`,
+ star:()=>`<div class="star"><div>Date (shared)</div><div>Style</div><div>Season</div><div>Team</div><div class="f">Fact: milestones and events</div><div>Status</div><div></div><div>Measures in DAX</div><div></div></div><p style="font-size:14px;color:var(--soft);margin-top:14px;text-align:center">A simplified star schema. Dimension names are illustrative; the shared date table is the key idea.</p>`,
+ bars:()=>`<div class="bars"><div>SharePoint libraries<i style="width:16%"></i></div><div>Folders<i style="width:100%"></i></div><div>Released SOPs<i style="width:16%"></i></div></div><p style="font-size:14px;color:var(--soft);margin-top:14px">8 libraries, 50+ folders, 8 SOPs, drawn to scale.</p>`,
+ fibre:()=>`<div class="lab" style="margin-top:0;background:var(--bg)"><div><label for="nh3b" style="font-weight:600">Expose the coated fibre to ammonia (1000 ppm)</label><input type="range" id="nh3b" min="0" max="100" value="0"><div class="fibre"><i id="beamb" style="width:100%"></i></div><p id="nh3bout" style="margin-top:10px;font-weight:600">8,413 counts</p></div><div><p class="big">~21%</p><p style="margin-top:8px">fall in peak intensity with ammonia. End points are recorded peaks; the path between them is illustrative.</p></div></div>`,
+ polish:()=>`<p style="font-weight:600;margin-bottom:14px">Acrylic-mould polishing: intensity drop over time (thesis data, 650 nm)</p><div class="bars">${[['8.23 min',0],['13.53 min',3.2],['13.96 min',10.4],['14.08 min',27],['14.17 min',50],['14.21 min',65.7]].map(r=>`<div>${r[0]}<span style="display:flex;align-items:center;gap:10px"><i style="width:${Math.max(r[1],1)}%"></i><small>${r[1]}%</small></span></div>`).join('')}</div><p style="font-size:14px;color:var(--soft);margin-top:14px">Beyond 65.7% the fibre would snap.</p>`,
+ psnr:()=>`<p style="font-weight:600;margin-bottom:14px">PSNR as diffusion parameter k changes (grayscale, λ = 0.25, n = 5)</p><div class="bars">${[['k = 0.01',26.58],['k = 1',23.07],['k = 2',23.01],['k = 10',22.99],['k = 100',22.97]].map(r=>`<div>${r[0]}<span style="display:flex;align-items:center;gap:10px"><i style="width:${(r[1]-20)/8*100}%"></i><small>${r[1]} dB</small></span></div>`).join('')}</div><p style="font-size:14px;color:var(--soft);margin-top:14px">From Table I of the paper. Bars start at 20 dB to make the differences visible.</p>`,
+ noise:()=>`<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center"><div><p style="font-weight:600;margin-bottom:10px">Impulse noise</p><div class="px" id="pxa"></div></div><span class="varr" style="font-size:28px">→</span><div><p style="font-weight:600;margin-bottom:10px">After diffusion filtering</p><div class="px" id="pxb"></div></div></div><p style="font-size:14px;color:var(--soft);margin-top:14px">A generated illustration of the idea, not output from the original project.</p>`
+};
+const FIBG=[['fib-encap-steps.jpg','Encapsulation steps: silicone cup, fibre placed in the slit, filled with acrylic or epoxy'],['fib-mould.jpg','Fibre fixed in its acrylic mould before polishing'],['fib-polisher.jpg','Polishing set-up used for the acrylic-mould fibres'],['fib-acrylic.jpg','Finished acrylic-mould sample'],['fib-wheel-front.jpg','Wheel polishing rig, front view'],['fib-wheel-side.jpg','Wheel polishing rig, side view'],['fib-micro.jpg','Polished fibre under the microscope'],['fib-bench.jpg','Spectrometer and halogen source bench for IPA and ammonia tests'],['fib-ipa.jpg','IPA and deionised water concentrations prepared for validation'],['fib-epoxy-bubbles.jpg','Epoxy attempt: air bubbles trapped in the resin'],['fib-epoxy.jpg','Epoxy sample after curing, showing why acrylic was chosen'],['fib-bend-graph.jpg','Thesis graph: power versus bending radius'],['fib-polish-graph.jpg','Thesis graph: intensity versus polishing time, acrylic mould'],['fib-wheel-24.jpg','Thesis graph: wheel polishing to a 23.7% intensity drop'],['fib-wheel-41.jpg','Thesis graph: wheel polishing to a 41.27% intensity drop'],['fib-ammonia-graph.jpg','Thesis graph: coated fibre spectrum with and without ammonia']];
+const FIBX=()=>`<div class="sec"><h3>Step 1: how much light does a bend cost?</h3><p class="lead" style="margin-top:8px">Before polishing anything, I measured power through single-mode fibre at bend radii from 0.2 cm to 10 cm with a 660 nm LED. Tight bends lose far more light.</p><div class="chart viz" data-xl="Bending radius (cm)" data-yl="Measured power (µW)" data-pts='[{"p":[[0.2,0.9686],[0.4,1.419],[0.5,1.607],[1,1.925],[1.5,2.002],[2,2.026],[3,2.081],[4,2.125],[5,2.137],[6,2.147],[7,2.152],[8,2.167],[9,2.178]]}]'><svg role="img" aria-label="Measured power rises from 0.97 microwatts at 0.2 cm to 2.18 microwatts at 9 cm"></svg></div></div>
+<div class="sec"><h3>Step 2: wheel polishing, slower for the deeper cut</h3><p class="lead" style="margin-top:8px">On unjacketed fibre, I tuned wheel speed and stand height. The deeper cut needed a slower wheel because the fibre gets more brittle as cladding is removed.</p><div class="viz" style="overflow-x:auto"><table class="tbl"><thead><tr><th>Fibre</th><th>Wheel speed</th><th>Stand 2 height</th><th>Time to target</th><th>Measured drop</th></tr></thead><tbody><tr><td>"20%" fibre</td><td>11.28 RPM</td><td>10 cm</td><td>about 1.29 h</td><td>23.7%</td></tr><tr><td>"50%" fibre</td><td>10.007 RPM</td><td>10.5 cm</td><td>about 1.21 h</td><td>41.27%</td></tr></tbody></table></div></div>
+<div class="sec"><h3>Step 3: proving the fibre senses its surroundings</h3><p class="lead" style="margin-top:8px">With the D-shaped fibre in water and isopropyl alcohol mixes, intensity at 650 nm climbed with refractive index, both as IPA increased and as it was diluted back down.</p><div class="chart viz" data-xl="Refractive index" data-yl="Intensity at 650 nm (counts)" data-pts='[{"p":[[1.333,8124.3],[1.355,8931.2],[1.3654,9600.2],[1.3741,10517],[1.378,11008]]},{"p":[[1.333,8364.3],[1.355,9625.9],[1.3654,10274],[1.3741,10702],[1.378,11469]]}]'><svg role="img" aria-label="Intensity rises with refractive index for increasing and decreasing IPA"></svg></div><p style="font-size:14px;color:var(--soft);margin-top:10px"><b style="color:var(--sig)">Blue</b>: increasing IPA. <b style="color:var(--ink)">Black</b>: decreasing IPA. Points run from pure water (1.333) to pure IPA (1.378).</p></div>
+<div class="sec"><h3>Step 4: the sensor meets ammonia</h3><p class="lead" style="margin-top:8px">After the DAR/TSPP layer-by-layer coating, the 20% fibre was exposed to 1000 ppm ammonia solution for three minutes, washed with deionised water and dried with nitrogen, three cycles over. Peak intensity fell from about 8,413 to 6,679 counts, with a distinct dip near 600 nm.</p></div>`;
+const UGG=[['ug-gray.jpg','Original grayscale remote sensing image'],['ug-gray-noisy.jpg','Grayscale image with 70% salt-and-pepper noise'],['ug-gray-clean.jpg','Grayscale result after filtering'],['ug-colour.jpg','Original colour remote sensing image'],['ug-colour-noisy.jpg','Colour image with 70% salt-and-pepper noise'],['ug-colour-clean.jpg','Colour result after filtering']];
+const UGX=()=>`<div class="sec"><h3>Drag to clean the image</h3><p class="lead" style="margin-top:8px">Left of the line: the colour image with 70% salt-and-pepper noise. Right: the filtered result from the paper.</p><div class="cmp" style="margin-top:20px"><img src="img/ug-colour-clean.jpg" alt="Filtered colour image"><img class="top" id="cmptop" src="img/ug-colour-noisy.jpg" alt="Noisy colour image"><div class="line" id="cmpline"></div><span style="left:12px">Noisy</span><span style="right:12px">Filtered</span></div><label for="cmpr" style="display:block;font-weight:600;margin-top:12px">Comparison position</label><input type="range" id="cmpr" min="0" max="100" value="50"></div>
+<div class="sec"><h3>How it works</h3><p class="lead" style="margin-top:8px">For each pixel in a 3×3 window, the filter takes the differences to its north, south, east and west neighbours, finds their median, weights it with an edge-stopping function and adds it back to the pixel. Repeating this n times smooths noise inside regions while keeping edges sharp.</p><div class="viz fc" role="img" aria-label="Flowchart: noisy image, compute directional differences, median, weight, update pixel, repeat until n iterations, output">
+<div class="st io"><b>Noisy image Iⁿ</b><small>70% salt-and-pepper noise</small></div><div class="ar">↓</div>
+<div class="st"><b>Compute directional differences</b><small>∇ₖIⁿ to the north, south, east and west neighbours in a 3×3 window</small></div><div class="ar">↓</div>
+<div class="st"><b>Median sort</b><small>Median(∇ₖIⁿ)</small></div><div class="ar">↓</div>
+<div class="st"><b>Weight it</b><small>Multiply by λ and the edge-stopping function g, so edges are protected</small></div><div class="ar">↓</div>
+<div class="st"><b>Update the pixel</b><small>Iⁿ⁺¹ = Iⁿ + λ · g · Median(∇ₖIⁿ)</small></div><div class="ar">↓</div>
+<div class="dec">Reached n iterations?</div>
+<div class="loop"><span>No: repeat for the next pass ↺</span><span>Yes: continue ↓</span></div><div class="ar">↓</div>
+<div class="st io"><b>Denoised image</b><small>Edges kept, noise smoothed. Best at n = 5</small></div>
+</div></div>
+<div class="sec"><h3>Best result</h3><div class="viz" style="overflow-x:auto"><table class="tbl"><thead><tr><th>Image (k = 0.01, λ = 0.05, n = 5)</th><th>PSNR</th><th>SSIM</th></tr></thead><tbody><tr><td>Grayscale</td><td>26.63 dB</td><td>0.9999</td></tr><tr><td>Colour</td><td>27.77 dB</td><td>0.9997</td></tr></tbody></table><p style="font-size:14px;color:var(--soft);margin-top:10px">Tested in MATLAB R2018a on a 2.2 GHz Core i5 laptop with 4 GB RAM.</p></div></div>`;
+const CASES={
+'optical-fibre':{extra:FIBX,gal:FIBG,k:'Engineering and research',h:'D-shaped optical fibres for sensing',s:'Fabricating side-polished D-shaped fibres, then turning one into an ammonia sensor.',role:'MSc researcher',when:'2023 to 2024 · University of Nottingham',tools:'Side polishing, acrylic and epoxy moulds, LbL coating, spectrometer',viz:()=>V.polish()+'<div style="margin-top:28px">'+V.fibre()+'</div>',
+ problem:['Conventional optical fibres are robust but not sensitive to their surroundings. Removing part of the cladding to make a D shape exposes the evanescent field so the fibre can sense changes in refractive index.','The challenge: polish far enough to gain sensitivity without snapping the fibre, and do it repeatably.','Thesis in the Optics and Photonics Research Group, supervised by Dr Ricardo Correia, moderated by Dr Salvatore La Cavera.'],
+ did:['Ran a preliminary bending-loss study on single-mode fibre with a 660 nm source, measuring power loss across bend radii from 0.2 cm to 10 cm.','Fabricated D-shaped fibres in acrylic moulds, monitoring intensity at 650 nm with a halogen source and spectrometer while polishing.','Compared acrylic and epoxy resin encapsulation. Acrylic worked; epoxy failed because of air bubbles and partial curing.','Used wheel polishing on unjacketed fibre to produce a 20% and a 50% fibre, slowing the wheel for the deeper cut as the fibre became more brittle.','Validated sensitivity with increasing and decreasing concentrations of IPA in deionised water.','Applied a DAR/TSPP layer-by-layer coating to the 20% fibre and tested it against ammonia solution (1000 ppm), with wash and dry cycles repeated three times.'],
+ out:['Acrylic-mould polishing reached a 65.7% intensity drop before the fibre would snap.','Wheel polishing produced two D-shaped fibres, measured at 23.7% and 41.27% intensity drops (the thesis\u2019s 20% and 50% fibres).','With ammonia, the coated fibre\u2019s peak intensity fell from about 8,413 to 6,679 counts, around 21%, showing the link between intensity change and refractive index.'],
+ learn:'Precision is a process, not a single step. Monitoring the signal while polishing, and knowing when to slow down, mattered more than any one setting.',
+ note:'Results are from my thesis experiments. Future work proposed turning the 50% fibre into a more sensitive sensor; no detection limit is claimed.'},
+'5g-oran':{k:'Engineering and research',h:'5G O-RAN diagnostics',s:'Diagnostics for central and distributed units in a 5G Open RAN environment.',role:'Project Engineer',when:'May 2022 to Jul 2023 · Wipro',tools:'C, Linux and UNIX, networking',viz:()=>V.flow(['Radio unit','Distributed unit (DU)','Central unit (CU)','5G core'],-1)+'<p style="font-size:14px;color:var(--soft);margin-top:14px">A simplified Open RAN chain. My work focused on CU and DU diagnostics.</p>',
+ problem:['Central and distributed units in an Open RAN network needed diagnosing when they did not behave as expected.'],
+ did:['Worked on CU and DU diagnostics.','Trained in C, Linux and UNIX system programming, inter-process communication, networking, routing and switching, WLAN and Selenium.'],
+ out:['Hands-on experience in professional telecommunications engineering and structured fault-finding.'],
+ learn:'Something breaks, you follow the evidence, you find the cause. It became the habit I still use in operations.',
+ note:'Which specific tools were used on the assignment is not claimed here.'},
+'epros':{k:'Engineering and research',h:'EPROS purchasing tool',s:'My first experience of software in a business setting.',role:'Engineering Intern',when:'Aug to Oct 2021 · FCA Engineering India (Stellantis)',tools:'Core Java, OOP',viz:()=>V.flow(['Business need','Java code','Customer purchasing tool'],2),
+ problem:['Contribute to an existing customer purchasing application during an engineering internship.'],
+ did:['Worked with Core Java and object-oriented programming on the EPROS tool.'],
+ out:['Experience contributing to a live business application. Stellantis Student Award for Excellence and FCA Scholarship Award.'],
+ learn:'Business tools are only as good as the people and processes around them.',
+ note:'This was a contribution to an existing application, not ownership of the whole tool.'},
+'noise-removal':{extra:UGX,gal:UGG,k:'Engineering and research',h:'Impulse noise removal for remote sensing images',s:'An anisotropic diffusion median filter that cleans heavy salt-and-pepper noise while keeping edges.',role:'Final-year BE student, with Karthika Sree B',when:'2021 to 2022 · Easwari Engineering College',tools:'MATLAB R2018a, PSNR, SSIM',viz:V.psnr,
+ problem:['Satellite and aircraft images pick up impulse (salt-and-pepper) noise during capture and transmission.','Existing robust diffusion filters often need two or more stages and are mathematically complex, and heavy noise is still hard to remove without blurring edges.'],
+ did:['Designed a reduced-complexity anisotropic diffusion filter that adds the median of the north, south, east and west directional differences to each pixel in a 3×3 window.','Implemented it in MATLAB and tested it on grayscale and colour remote sensing images corrupted by 70% salt-and-pepper noise.','Tuned the diffusion parameters k and λ and the number of iterations n, measuring quality with PSNR and SSIM.','Wrote the project report and paper with Karthika Sree B, supervised by Dr Resmi R Nair, and presented it at the ICAIR 2022 conference.'],
+ out:['Best settings (k = 0.01, λ = 0.05, n = 5) reached a PSNR of 26.63 dB with SSIM 0.9999 on grayscale, and 27.77 dB with SSIM 0.9997 on colour images.','Presented at ICAIR 2022, Bannari Amman Institute of Technology, 22 to 23 April 2022.','Published in the IEEE ICOSEC 2022 proceedings, DOI 10.1109/ICOSEC54921.2022.9951890.'],
+ learn:'My first lesson in separating signal from noise, and in proving a result with the right metric rather than just a nicer-looking picture.',
+ note:'Co-authored with Resmi R Nair, Senthamizh Selvi R and Karthika Sree B.'}
+};
+const order=['optical-fibre','noise-removal'];
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+const showCase=id=>{const c=CASES[id];if(!c)return false;const i=order.indexOf(id),pv=order[(i-1+order.length)%order.length],nx=order[(i+1)%order.length];
+ $('#case').innerHTML=`<div class="in"><a class="back" href="#work">← All projects</a><p class="label" style="margin-top:24px">${c.k}</p><h1 style="margin-top:12px;font-size:clamp(38px,5.5vw,72px)">${c.h}</h1><p class="lead">${c.s}</p>
+ <div class="meta"><div><small>Role</small><b>${c.role}</b></div><div><small>When</small><b>${c.when}</b></div><div><small>Tools</small><b>${c.tools}</b></div></div>
+ <div class="viz">${c.viz()}</div>${c.extra?c.extra():''}
+ <div class="cgrid"><div><h3>The problem</h3><ul style="margin:0;padding-left:20px;display:grid;gap:8px">${li(c.problem)}</ul></div><div><h3>What I did</h3><ol>${li(c.did)}</ol></div><div><h3>The outcome</h3><ul style="margin:0;padding-left:20px;display:grid;gap:8px">${li(c.out)}</ul></div><div><h3>What I learned</h3><p>${c.learn}</p></div></div>
+ ${c.gal?`<div class="sec"><h3>From the lab</h3><div class="gal">${c.gal.map(g=>`<figure><button data-src="img/${g[0]}" data-cap="${g[1]}" aria-label="Enlarge: ${g[1]}"><img src="img/${g[0]}" alt="${g[1]}" loading="lazy"></button><figcaption>${g[1]}</figcaption></figure>`).join('')}</div></div>`:''}
+ ${c.note?`<p class="note"><b>Being precise:</b> ${c.note}</p>`:''}
+ <nav class="pn" aria-label="More projects">${pv===nx?`<a class="pv" href="#work"><small>← Back</small><span>All projects</span></a>`:`<a class="pv" href="#case-${pv}"><small>← Previous project</small><span>${CASES[pv].h}</span></a>`}<a class="nx" href="#case-${nx}"><small>Next project →</small><span>${CASES[nx].h}</span></a></nav></div>`;
+ const r=$('#nh3b');if(r)r.addEventListener('input',()=>{const c=8413-(8413-6678.8)*r.value/100;$('#beamb').style.width=(c/8413*100)+'%';$('#nh3bout').textContent=Math.round(c).toLocaleString('en-GB')+' counts'});
+ if($('#pxa')){let a='',b='';let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;for(let y=0;y<24;y++)for(let x=0;x<24;x++){const base=Math.round(120+90*Math.sin(x/4)*Math.cos(y/5));const n=rnd();const v=n<.08?0:n>.92?255:base;a+=`<span style="background:rgb(${v},${v},${Math.min(255,v+20)})"></span>`;b+=`<span style="background:rgb(${base},${base},${Math.min(255,base+20)})"></span>`}$('#pxa').innerHTML=a;$('#pxb').innerHTML=b}
+ const cr=$('#cmpr');if(cr)cr.addEventListener('input',()=>{$('#cmptop').style.clipPath=`inset(0 ${100-cr.value}% 0 0)`;$('#cmpline').style.left=cr.value+'%'});
+ $$('.chart[data-pts]').forEach(drawChart);
+ document.title=c.h+' · Jerusha Jawahar';return true};
+function drawChart(el){const svg=el.querySelector('svg');const series=JSON.parse(el.dataset.pts);const xl=el.dataset.xl,yl=el.dataset.yl;
+ const go=()=>{const W=svg.clientWidth,H=svg.clientHeight,L=56,B=40,T=34,Rr=14;const all=series.flatMap(s=>s.p);const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(0,Math.min(...ys)),y1=Math.max(...ys)*1.08;const X=v=>L+(v-x0)/(x1-x0||1)*(W-L-Rr),Y=v=>H-B-(v-y0)/(y1-y0||1)*(H-B-T);
+ let g='';for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4;g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${(+v.toPrecision(3)).toLocaleString('en-GB')}</text>`}
+ const cols=['var(--sig)','var(--ink)'];series.forEach((s,k)=>{g+=`<polyline fill="none" stroke="${cols[k]}" stroke-width="3" points="${s.p.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`+s.p.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="${cols[k]}"/>`).join('')});
+ const ticks=[...new Set(xs)];const step=W<520?Math.ceil(ticks.length/4):1;ticks.forEach((v,i)=>{if(i%step===0)g+=`<text x="${X(v)}" y="${H-B+18}" text-anchor="middle">${v}</text>`});
+ g+=`<text x="${(W+L)/2}" y="${H-4}" text-anchor="middle">${xl}</text><text x="12" y="14" >${yl}</text>`;svg.innerHTML=g};
+ go();const ro=new ResizeObserver(go);ro.observe(svg)}
+$('#case').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(!b)return;$('#lbimg').src=b.dataset.src;$('#lbimg').alt=b.dataset.cap;$('#lbcap').textContent=b.dataset.cap;try{$('#lb').showModal()}catch(err){}});
+$('#lbx').addEventListener('click',()=>$('#lb').close());$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').close()});
+
+
+/* featured work grid */
+const dash=(title,kp,bars,line)=>`<div class="dash"><div class="top">${title}<em>Sample data</em></div><div class="kp">${kp.map(k=>`<div><small>${k[0]}</small><b>${k[1]}</b></div>`).join('')}</div><div class="ch"><div>${bars.map((h,i)=>`<i class="${i%3===2?'o':''}" style="height:${h}%"></i>`).join('')}</div><div><svg viewBox="0 0 100 60" preserveAspectRatio="none"><polyline fill="none" stroke="#2340f5" stroke-width="2.5" points="${line.map((v,i)=>`${i*100/(line.length-1)},${60-v*.6}`).join(' ')}"/><polyline fill="none" stroke="#d7ff3d" stroke-width="2.5" stroke-dasharray="4 3" points="${line.map((v,i)=>`${i*100/(line.length-1)},${60-Math.min(95,v*.8+12)*.6}`).join(' ')}"/></svg></div></div></div>`;
+const TH={
+'critical-path':dash('Critical path · Delivery overview',[['Live styles','512'],['On track','86%'],['Overdue','23']],[55,72,40,88,64,35,77,58,90],[20,34,30,48,52,61,70,74,82]),
+'sample-room':dash('Sample room · Planned vs actual',[['Samples this month','148'],['On time','79%'],['Avg days late','2.4']],[60,45,80,52,70,38,66],[40,46,44,55,58,63,60,71,76]),
+'sample-room-old':`<div class="tg" style="background:#e3e6ee;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;padding:10%"><span style="background:#2340f5;border-radius:14px"></span><span style="background:#c9cfff;border-radius:14px"></span><span style="background:#fff;border-radius:14px"></span><span style="background:#0d0d12;border-radius:14px"></span></div>`,
+'project-hub':`<div class="tg" style="background:#d7ff3d;gap:12px;align-items:stretch">${[3,2,4].map(n=>`<div style="flex:1;background:rgba(13,13,18,.08);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px">${Array(n).fill('<i style="display:block;height:24px;background:#fff;border-radius:8px"></i>').join('')}</div>`).join('')}</div>`,
+'governance':`<div class="tg" style="background:#1a1c26"><div class="bars"><i style="height:30%"></i><i style="height:100%;background:#fff"></i><i style="height:30%"></i></div></div>`,
+'expenses':dash('Expenses · Budget vs actual',[['Claims this cycle','64'],['Processed','100%'],['Cycles / month','2']],[48,62,55,70,66,74,58,80],[30,38,45,41,52,57,55,63,69]),
+'expenses-old':`<div class="tg" style="background:#2340f5"><div class="bars">${[40,65,50,80,60,90].map(h=>`<i style="height:${h}%;background:${h>70?'#d7ff3d':'#fff'}"></i>`).join('')}</div></div>`,
+'data-model':`<div class="tg" style="background:#eef0f4;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:10px;padding:12%">${['','Date','','Style','Fact','Team','','Status',''].map(t=>t?`<span style="background:${t==='Fact'?'#2340f5':'#fff'};color:${t==='Fact'?'#fff':'#0d0d12'};border-radius:12px;display:grid;place-items:center;font:600 13px Inter">${t}</span>`:'<span></span>').join('')}</div>`,
+'optical-fibre':`<svg class="cov" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#0d0d12"/><path d="M-4 66 C 30 66, 40 34, 80 34 S 130 66, 164 54" fill="none" stroke="#5a72ff" stroke-width="9" stroke-linecap="round" opacity=".35"/><path d="M-4 66 C 30 66, 40 34, 80 34 S 130 66, 164 54" fill="none" stroke="#8aa0ff" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="48" r="4" fill="#d7ff3d"/><circle cx="40" cy="48" r="8" fill="#d7ff3d" opacity=".25"/><circle cx="118" cy="56" r="4" fill="#d7ff3d"/><circle cx="118" cy="56" r="8" fill="#d7ff3d" opacity=".25"/><g transform="translate(80 72)"><path d="M-14 -4 A14 14 0 1 0 14 -4 Z" fill="#2340f5"/><path d="M-14 -4 H14" stroke="#d7ff3d" stroke-width="2.5"/><circle cy="2" r="3.5" fill="#ffffff"/></g><path d="M132 14 c5 7 8 11 8 15 a8 8 0 0 1 -16 0 c0 -4 3 -8 8 -15z" fill="none" stroke="#ffffff" stroke-width="2.2"/><text x="132" y="31" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="6.5" fill="#ffffff">NH₃</text></svg>`,
+'5g-oran':`<div class="tg" style="background:radial-gradient(circle at 50% 60%,#2340f5 0 8%,transparent 9%),repeating-radial-gradient(circle at 50% 60%,transparent 0 30px,rgba(255,255,255,.25) 31px 33px),#07080c"></div>`,
+'epros':`<div class="tg" style="background:#0d0d12;align-items:flex-start;justify-content:flex-start;font:500 14px/1.9 ui-monospace,monospace;color:#d7ff3d;flex-direction:column">class Order {<br>&nbsp;&nbsp;submit()<br>&nbsp;&nbsp;approve()<br>}</div>`,
+'noise-removal':`<svg class="cov" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#1c1f2c"/><rect x="4" y="6" width="76" height="88" rx="4" fill="#3a3e50"/><path d="M4 70 L26 46 L40 58 L58 38 L80 62 V94 H4z" fill="#5a72ff" opacity=".5"/><rect x="23.0" y="16.7" width="2" height="2" fill="#0d0d12"/><rect x="40.5" y="15.6" width="2" height="2" fill="#ffffff"/><rect x="34.9" y="85.1" width="2" height="2" fill="#ffffff"/><rect x="22.0" y="53.1" width="2" height="2" fill="#0d0d12"/><rect x="62.1" y="77.5" width="2" height="2" fill="#0d0d12"/><rect x="21.4" y="85.9" width="2" height="2" fill="#9aa0b2"/><rect x="64.1" y="75.2" width="2" height="2" fill="#ffffff"/><rect x="17.9" y="32.3" width="2" height="2" fill="#9aa0b2"/><rect x="75.2" y="79.3" width="2" height="2" fill="#0d0d12"/><rect x="12.2" y="58.9" width="2" height="2" fill="#9aa0b2"/><rect x="33.9" y="28.9" width="2" height="2" fill="#ffffff"/><rect x="40.1" y="15.5" width="2" height="2" fill="#9aa0b2"/><rect x="66.5" y="8.6" width="2" height="2" fill="#0d0d12"/><rect x="47.2" y="82.1" width="2" height="2" fill="#9aa0b2"/><rect x="20.0" y="43.6" width="2" height="2" fill="#0d0d12"/><rect x="37.0" y="21.6" width="2" height="2" fill="#0d0d12"/><rect x="24.7" y="75.0" width="2" height="2" fill="#ffffff"/><rect x="9.3" y="60.6" width="2" height="2" fill="#0d0d12"/><rect x="43.4" y="62.4" width="2" height="2" fill="#9aa0b2"/><rect x="30.7" y="91.8" width="2" height="2" fill="#ffffff"/><rect x="10.8" y="84.7" width="2" height="2" fill="#9aa0b2"/><rect x="51.6" y="31.2" width="2" height="2" fill="#0d0d12"/><rect x="37.4" y="57.5" width="2" height="2" fill="#9aa0b2"/><rect x="46.2" y="84.0" width="2" height="2" fill="#ffffff"/><rect x="66.4" y="67.5" width="2" height="2" fill="#0d0d12"/><rect x="61.1" y="59.7" width="2" height="2" fill="#ffffff"/><rect x="14.8" y="86.5" width="2" height="2" fill="#0d0d12"/><rect x="39.0" y="11.6" width="2" height="2" fill="#9aa0b2"/><rect x="11.9" y="89.0" width="2" height="2" fill="#0d0d12"/><rect x="58.9" y="88.6" width="2" height="2" fill="#ffffff"/><rect x="29.2" y="35.0" width="2" height="2" fill="#ffffff"/><rect x="61.8" y="42.5" width="2" height="2" fill="#9aa0b2"/><rect x="55.0" y="14.5" width="2" height="2" fill="#9aa0b2"/><rect x="19.8" y="45.3" width="2" height="2" fill="#ffffff"/><rect x="24.0" y="58.3" width="2" height="2" fill="#ffffff"/><rect x="29.9" y="8.8" width="2" height="2" fill="#ffffff"/><rect x="38.7" y="38.7" width="2" height="2" fill="#0d0d12"/><rect x="77.8" y="56.0" width="2" height="2" fill="#0d0d12"/><rect x="76.7" y="43.6" width="2" height="2" fill="#ffffff"/><rect x="14.2" y="13.2" width="2" height="2" fill="#9aa0b2"/><rect x="18.1" y="64.9" width="2" height="2" fill="#ffffff"/><rect x="49.7" y="53.9" width="2" height="2" fill="#9aa0b2"/><rect x="23.9" y="91.8" width="2" height="2" fill="#ffffff"/><rect x="66.1" y="32.6" width="2" height="2" fill="#0d0d12"/><rect x="52.9" y="24.8" width="2" height="2" fill="#ffffff"/><rect x="23.4" y="42.5" width="2" height="2" fill="#ffffff"/><rect x="21.8" y="45.3" width="2" height="2" fill="#9aa0b2"/><rect x="70.0" y="77.8" width="2" height="2" fill="#0d0d12"/><rect x="19.5" y="11.1" width="2" height="2" fill="#0d0d12"/><rect x="23.5" y="25.5" width="2" height="2" fill="#ffffff"/><rect x="36.0" y="30.0" width="2" height="2" fill="#0d0d12"/><rect x="9.7" y="86.0" width="2" height="2" fill="#9aa0b2"/><rect x="14.4" y="55.9" width="2" height="2" fill="#9aa0b2"/><rect x="53.1" y="74.4" width="2" height="2" fill="#9aa0b2"/><rect x="8.9" y="40.5" width="2" height="2" fill="#0d0d12"/><rect x="21.2" y="81.4" width="2" height="2" fill="#ffffff"/><rect x="30.2" y="63.2" width="2" height="2" fill="#9aa0b2"/><rect x="28.7" y="43.3" width="2" height="2" fill="#ffffff"/><rect x="53.1" y="65.6" width="2" height="2" fill="#0d0d12"/><rect x="30.4" y="40.9" width="2" height="2" fill="#0d0d12"/><rect x="11.4" y="89.6" width="2" height="2" fill="#9aa0b2"/><rect x="54.1" y="11.7" width="2" height="2" fill="#9aa0b2"/><rect x="15.2" y="89.4" width="2" height="2" fill="#9aa0b2"/><rect x="67.7" y="81.1" width="2" height="2" fill="#9aa0b2"/><rect x="51.7" y="55.8" width="2" height="2" fill="#9aa0b2"/><rect x="35.1" y="40.8" width="2" height="2" fill="#ffffff"/><rect x="21.2" y="21.2" width="2" height="2" fill="#9aa0b2"/><rect x="69.1" y="17.7" width="2" height="2" fill="#0d0d12"/><rect x="69.2" y="54.3" width="2" height="2" fill="#ffffff"/><rect x="17.7" y="59.1" width="2" height="2" fill="#9aa0b2"/><rect x="61.7" y="47.6" width="2" height="2" fill="#9aa0b2"/><rect x="37.7" y="14.6" width="2" height="2" fill="#9aa0b2"/><rect x="48.8" y="49.1" width="2" height="2" fill="#0d0d12"/><rect x="49.8" y="19.7" width="2" height="2" fill="#0d0d12"/><rect x="11.7" y="81.8" width="2" height="2" fill="#ffffff"/><rect x="27.4" y="37.1" width="2" height="2" fill="#ffffff"/><rect x="12.1" y="53.6" width="2" height="2" fill="#0d0d12"/><rect x="20.8" y="90.0" width="2" height="2" fill="#0d0d12"/><rect x="22.8" y="48.9" width="2" height="2" fill="#0d0d12"/><rect x="12.8" y="17.6" width="2" height="2" fill="#9aa0b2"/><rect x="63.5" y="38.7" width="2" height="2" fill="#0d0d12"/><rect x="35.9" y="67.7" width="2" height="2" fill="#0d0d12"/><rect x="10.8" y="82.0" width="2" height="2" fill="#ffffff"/><rect x="51.9" y="86.1" width="2" height="2" fill="#0d0d12"/><rect x="36.4" y="75.1" width="2" height="2" fill="#ffffff"/><rect x="32.8" y="21.7" width="2" height="2" fill="#9aa0b2"/><rect x="16.8" y="49.5" width="2" height="2" fill="#0d0d12"/><rect x="24.6" y="89.8" width="2" height="2" fill="#ffffff"/><rect x="57.2" y="8.5" width="2" height="2" fill="#0d0d12"/><rect x="14.7" y="17.3" width="2" height="2" fill="#9aa0b2"/><rect x="49.3" y="52.2" width="2" height="2" fill="#9aa0b2"/><rect x="23.7" y="79.2" width="2" height="2" fill="#0d0d12"/><rect x="22.5" y="23.2" width="2" height="2" fill="#9aa0b2"/><rect x="6.1" y="12.4" width="2" height="2" fill="#0d0d12"/><rect x="45.2" y="84.4" width="2" height="2" fill="#9aa0b2"/><rect x="28.0" y="80.9" width="2" height="2" fill="#0d0d12"/><rect x="50.1" y="45.1" width="2" height="2" fill="#ffffff"/><rect x="24.1" y="58.2" width="2" height="2" fill="#9aa0b2"/><rect x="30.5" y="44.4" width="2" height="2" fill="#9aa0b2"/><rect x="16.4" y="76.0" width="2" height="2" fill="#ffffff"/><rect x="26.5" y="86.9" width="2" height="2" fill="#ffffff"/><rect x="47.5" y="37.4" width="2" height="2" fill="#9aa0b2"/><rect x="69.6" y="14.5" width="2" height="2" fill="#9aa0b2"/><rect x="73.4" y="23.1" width="2" height="2" fill="#9aa0b2"/><rect x="32.8" y="22.7" width="2" height="2" fill="#ffffff"/><rect x="49.5" y="52.0" width="2" height="2" fill="#ffffff"/><rect x="63.7" y="75.8" width="2" height="2" fill="#ffffff"/><rect x="17.4" y="57.1" width="2" height="2" fill="#0d0d12"/><rect x="53.6" y="91.4" width="2" height="2" fill="#ffffff"/><rect x="60.7" y="89.4" width="2" height="2" fill="#ffffff"/><rect x="18.4" y="48.2" width="2" height="2" fill="#9aa0b2"/><rect x="22.0" y="74.1" width="2" height="2" fill="#9aa0b2"/><rect x="27.8" y="85.9" width="2" height="2" fill="#0d0d12"/><rect x="69.4" y="27.9" width="2" height="2" fill="#0d0d12"/><rect x="56.7" y="34.0" width="2" height="2" fill="#ffffff"/><rect x="59.7" y="53.1" width="2" height="2" fill="#9aa0b2"/><rect x="77.7" y="83.5" width="2" height="2" fill="#0d0d12"/><rect x="42.5" y="89.4" width="2" height="2" fill="#0d0d12"/><rect x="26.4" y="42.6" width="2" height="2" fill="#ffffff"/><rect x="24.1" y="83.4" width="2" height="2" fill="#0d0d12"/><rect x="55.9" y="59.6" width="2" height="2" fill="#0d0d12"/><rect x="35.1" y="40.6" width="2" height="2" fill="#ffffff"/><rect x="17.2" y="13.7" width="2" height="2" fill="#9aa0b2"/><rect x="72.2" y="58.7" width="2" height="2" fill="#0d0d12"/><rect x="71.5" y="71.5" width="2" height="2" fill="#0d0d12"/><rect x="22.0" y="86.0" width="2" height="2" fill="#9aa0b2"/><rect x="62.0" y="20.5" width="2" height="2" fill="#ffffff"/><rect x="11.0" y="19.1" width="2" height="2" fill="#ffffff"/><rect x="17.8" y="74.4" width="2" height="2" fill="#9aa0b2"/><rect x="50.7" y="67.9" width="2" height="2" fill="#9aa0b2"/><rect x="24.9" y="52.0" width="2" height="2" fill="#ffffff"/><rect x="60.1" y="25.3" width="2" height="2" fill="#0d0d12"/><rect x="11.9" y="30.7" width="2" height="2" fill="#9aa0b2"/><rect x="26.8" y="82.8" width="2" height="2" fill="#9aa0b2"/><rect x="18.4" y="20.5" width="2" height="2" fill="#0d0d12"/><rect x="74.6" y="81.8" width="2" height="2" fill="#9aa0b2"/><rect x="11.9" y="38.6" width="2" height="2" fill="#ffffff"/><rect x="58.1" y="54.4" width="2" height="2" fill="#9aa0b2"/><rect x="35.7" y="26.1" width="2" height="2" fill="#0d0d12"/><rect x="40.9" y="13.7" width="2" height="2" fill="#ffffff"/><rect x="17.8" y="82.7" width="2" height="2" fill="#9aa0b2"/><rect x="34.2" y="65.3" width="2" height="2" fill="#0d0d12"/><rect x="29.6" y="40.5" width="2" height="2" fill="#0d0d12"/><rect x="76.6" y="31.4" width="2" height="2" fill="#9aa0b2"/><rect x="7.4" y="88.6" width="2" height="2" fill="#ffffff"/><rect x="12.2" y="17.7" width="2" height="2" fill="#9aa0b2"/><rect x="65.3" y="27.5" width="2" height="2" fill="#9aa0b2"/><rect x="6.6" y="84.5" width="2" height="2" fill="#9aa0b2"/><rect x="19.3" y="77.3" width="2" height="2" fill="#9aa0b2"/><rect x="56.9" y="85.4" width="2" height="2" fill="#9aa0b2"/><rect x="33.3" y="79.2" width="2" height="2" fill="#9aa0b2"/><rect x="48.3" y="17.0" width="2" height="2" fill="#9aa0b2"/><rect x="71.0" y="38.0" width="2" height="2" fill="#9aa0b2"/><rect x="65.9" y="42.7" width="2" height="2" fill="#9aa0b2"/><rect x="8.7" y="61.1" width="2" height="2" fill="#0d0d12"/><rect x="47.7" y="75.4" width="2" height="2" fill="#9aa0b2"/><rect x="28.1" y="83.2" width="2" height="2" fill="#9aa0b2"/><rect x="66.0" y="75.8" width="2" height="2" fill="#ffffff"/><rect x="70.2" y="83.0" width="2" height="2" fill="#ffffff"/><rect x="53.4" y="66.7" width="2" height="2" fill="#9aa0b2"/><rect x="29.2" y="48.0" width="2" height="2" fill="#0d0d12"/><rect x="72.8" y="22.9" width="2" height="2" fill="#ffffff"/><rect x="41.9" y="53.8" width="2" height="2" fill="#9aa0b2"/><rect x="57.2" y="11.3" width="2" height="2" fill="#9aa0b2"/><rect x="11.1" y="73.7" width="2" height="2" fill="#ffffff"/><rect x="56.2" y="17.8" width="2" height="2" fill="#9aa0b2"/><rect x="66.4" y="14.0" width="2" height="2" fill="#ffffff"/><rect x="50.9" y="60.3" width="2" height="2" fill="#ffffff"/><rect x="70.1" y="89.8" width="2" height="2" fill="#ffffff"/><rect x="40.4" y="20.2" width="2" height="2" fill="#0d0d12"/><rect x="80" y="6" width="76" height="88" rx="4" fill="#c9cfff"/><circle cx="134" cy="26" r="7" fill="#d7ff3d"/><path d="M80 70 L102 46 L116 58 L134 38 L156 62 V94 H80z" fill="#2340f5"/><path d="M80 80 L100 66 L118 74 L156 58 V94 H80z" fill="#5a72ff"/><path d="M80 2 V98" stroke="#ffffff" stroke-width="2.5"/><circle cx="80" cy="50" r="9" fill="#ffffff"/><path d="M76 46 l-3 4 l3 4 M84 46 l3 4 l-3 4" fill="none" stroke="#0d0d12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+const TAGS={'critical-path':'Requirements · KPIs · Power BI · Power Automate','sample-room':'KPI design · Power BI','project-hub':'Excel · Claude · Project tracking','governance':'SharePoint · SOPs · ISO 9001','expenses':'Power Automate · Power Query','data-model':'T-SQL · DAX · Star schema','optical-fibre':'MSc research · Photonics · Sensing','5g-oran':'Telecoms · Diagnostics · Linux','epros':'Java · OOP','noise-removal':'BE project · MATLAB · IEEE'};
+const SP=[];let filt='eng';const drawGrid=()=>{$('#grid').innerHTML=order.filter(id=>filt==='all'||(CASES[id].k.startsWith('Operations')?'ops':'eng')===filt).map((id,i)=>`<a class="card reveal seen ${SP[i]||'w6'}" href="#case-${id}"><div class="thumb">${TH[id]}</div><div class="cmeta"><small>${TAGS[id]}</small><h3>${CASES[id].h}</h3></div></a>`).join('')+`<a class="xcard" href="analyst.html"><div><small>THE OTHER SIDE OF ME</small><b>Meet the analyst</b></div><span aria-hidden="true">→</span></a>`};
+drawGrid();
+
+/* story chapters */
+const CH=[];
+$('#track').innerHTML=CH.map((c,i)=>`<article class="chc${i===CH.length-1?' now':''}"><span class="y">${c[0]}</span><h3>${c[1]}</h3><p class="rl">${c[2]}</p><ul>${c[3].map(x=>`<li>${x}</li>`).join('')}</ul><span class="n" aria-hidden="true">0${i+1}</span></article>`).join('');
+const _unusedCH=CH.map((c,i)=>`<div class="chr" data-open="${i===CH.length-1}"><button aria-expanded="${i===CH.length-1}"><span class="y">${c[0]}</span><span class="t">${c[1]}</span><span class="pl" aria-hidden="true">+</span></button><div class="bd"><span></span><div><b style="color:#fff">${c[2]}</b><ul>${c[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div>`).join('');
+const hs=$('#path'),tr=$('#track'),hsb=$('#hsb');const sizeHS=()=>{if(innerWidth<=820){hs.style.height='';return}hs.style.height=(tr.scrollWidth-innerWidth+innerHeight*1.1)+'px'};
+const scrollHS=()=>{if(innerWidth<=820){hsb.style.width='0';return}const r=hs.getBoundingClientRect();const max=hs.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-r.top/max));tr.style.transform=`translateX(${-(tr.scrollWidth-innerWidth)*p}px)`;hsb.style.width=p*100+'%'};
+addEventListener('resize',()=>{sizeHS();scrollHS()});requestAnimationFrame(()=>{sizeHS();scrollHS()});
+
+/* contact shapes */
+const sc=$('#shapes'),sx=sc.getContext('2d');let P=[],W=0,H=0,SD=1;const COL=['#2340f5','#0d0d12','#c4c8d4','#ffffff','#d7ff3d','#5a72ff','#9aa0b2'];
+const initShapes=()=>{W=sc.clientWidth;H=sc.clientHeight;SD=Math.min(devicePixelRatio,1.5);sc.width=W*SD;sc.height=H*SD;const n=Math.min(110,Math.round(W/13));P=Array.from({length:n},(_,i)=>({x:Math.random()*W,y:-Math.random()*H,vx:0,vy:0,r:7+Math.random()*9,c:COL[i%COL.length],k:i%5,a:Math.random()*6}))};
+const ms={x:-999,y:-999};sc.parentElement.addEventListener('pointermove',e=>{const r=sc.getBoundingClientRect();ms.x=e.clientX-r.left;ms.y=e.clientY-r.top});sc.parentElement.addEventListener('pointerleave',()=>{ms.x=ms.y=-999});
+const drawShape=p=>{sx.save();sx.translate(p.x,p.y);sx.rotate(p.a);sx.fillStyle=p.c;sx.strokeStyle=p.c;sx.lineWidth=3;const r=p.r;sx.beginPath();
+ if(p.k===0)sx.arc(0,0,r,0,7),sx.fill();else if(p.k===1)sx.arc(0,0,r*.8,0,7),sx.stroke();else if(p.k===2){sx.moveTo(0,-r);sx.lineTo(r,r);sx.lineTo(-r,r);sx.closePath();sx.fill()}else if(p.k===3)sx.fillRect(-r*.8,-r*.8,r*1.6,r*1.6);else{sx.fillRect(-r,-r*.25,r*2,r*.5);sx.fillRect(-r*.25,-r,r*.5,r*2)}sx.restore()};
+let shapesOn=false;const sio=new IntersectionObserver(es=>{const was=shapesOn;shapesOn=es[0].isIntersecting;if(shapesOn&&!P.length)initShapes();if(shapesOn&&!was)requestAnimationFrame(sloop)});sio.observe(sc);new ResizeObserver(()=>{if(P.length)initShapes()}).observe(sc);
+const sloop=()=>{if(shapesOn&&P.length){sx.setTransform(SD,0,0,SD,0,0);sx.clearRect(0,0,W,H);
+ for(const p of P){p.vy+=.35;const dx=p.x-ms.x,dy=p.y-ms.y,d=Math.hypot(dx,dy);if(d<90){p.vx+=dx/d*2.2;p.vy+=dy/d*2.2-1}p.vx*=.96;p.vy*=.98;p.x+=p.vx;p.y+=p.vy;p.a+=p.vx*.02;
+  if(p.x<p.r){p.x=p.r;p.vx*=-.5}if(p.x>W-p.r){p.x=W-p.r;p.vx*=-.5}if(p.y>H-p.r){p.y=H-p.r;p.vy*=-.3;p.vx*=.85}}
+ for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j];const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),m=a.r+b.r;if(d<m&&d>0){const o=(m-d)/2/d;a.x-=dx*o;a.y-=dy*o;b.x+=dx*o;b.y+=dy*o;a.vy*=.9;b.vy*=.9}}
+ P.forEach(drawShape)}if(shapesOn)requestAnimationFrame(sloop)};
+if(reduce){const f=()=>{if(shapesOn&&P.length){for(let k=0;k<300;k++){}}};}
+
+/* case enhancements */
+const RES={
+'critical-path':[['500+','live styles tracked'],['30+','stakeholders with visibility'],['4','KPI areas: milestones, overdue, workload, delivery'],'Separate Excel trackers became one automated flow into Power BI.'],
+'sample-room':[['500+','sample records in scope'],['Plan vs actual','sample dates compared'],['1','agreed reporting scope'],'Workloads, deadlines and bottlenecks in the sample room, defined once and reported the same way.'],
+'project-hub':[['Kept','change history, not overwritten'],['1','board for the wider view'],['Claude','used to speed up the build'],'A tracker that remembers what changed, connected to a board everyone can read.'],
+'governance':[['8','SharePoint libraries'],['50+','folders in a clear structure'],['8','ISO-aligned SOPs released'],'Documents with an owner, a home and a way to stay current.'],
+'expenses':[['2','processing cycles a month'],['1','source for budget vs actual'],['Automated','submissions with Power Automate'],'A repeatable monthly rhythm instead of chasing receipts.'],
+'data-model':[['Star','schema: facts and dimensions'],['T-SQL','views and stored procedures'],['1','shared date dimension'],'Every dashboard calculates the same number the same way.'],
+'optical-fibre':[['65.7%','intensity drop before the fibre would snap'],['2','D-shaped fibres made (23.7% and 41.27%)'],['~21%','peak drop when exposed to ammonia'],'A fibre made sensitive to its surroundings, and proof that it works.'],
+'5g-oran':[['5G','Open RAN central and distributed units'],['15 months','at Wipro, May 2022 to Jul 2023'],['Root cause','structured fault-finding'],'Where I learned to find why things fail, not just that they did.'],
+'epros':[['Java','object-oriented work on a live tool'],['2','awards from Stellantis and FCA'],['2021','internship in Chennai'],'My first look at software running a real business process.'],
+'noise-removal':[['70%','impulse noise in test images'],['27.77 dB','PSNR on colour images'],['IEEE','ICOSEC 2022 publication'],'Separating signal from noise, the idea that still shapes my work.']};
+const MOCK={'critical-path':1,'sample-room':1,'expenses':1};
+const enhanceCase=id=>{const r=RES[id];const meta=$('#case .meta');if(r&&meta){meta.insertAdjacentHTML('afterend',`<div class="res">${r.slice(0,3).map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}<p>${r[3]}</p></div>`+(MOCK[id]?`<div class="thumb" style="margin-top:20px;aspect-ratio:16/7;border-radius:24px">${TH[id]}</div><p style="font-size:13px;color:var(--soft);margin-top:8px">Illustration with made-up sample data. The real dashboards hold confidential company information.</p>`:''))}
+ const hs3=$$('#case .sec h3, #case .cgrid h3, #case .gal')?[...$$('#case .sec > h3'),...$$('#case .cgrid h3')]:[];if(hs3.length>=4&&$$('#case .sec').length){const nav=document.createElement('nav');nav.className='toc';nav.setAttribute('aria-label','On this page');hs3.forEach((h,i)=>{h.id='s-'+i;h.style.scrollMarginTop='150px';const a=document.createElement('a');a.href='#';const tx=h.textContent.replace(/^Step \d+: /,'');a.textContent=tx[0].toUpperCase()+tx.slice(1);a.addEventListener('click',e=>{e.preventDefault();h.scrollIntoView({behavior:reduce?'auto':'smooth'})});nav.appendChild(a)});(meta.nextElementSibling&&meta.nextElementSibling.classList.contains('res')?meta.nextElementSibling:meta).after(nav);
+  const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.id.slice(2);[...nav.children].forEach((a,j)=>a.classList.toggle('on',i===j))}}),{rootMargin:'-40% 0px -55% 0px'});hs3.forEach(h=>tio.observe(h))}
+ $$('#case .split').forEach(splitEl)};
+
+/* split headings */
+const sio2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');sio2.unobserve(e.target)}}),{threshold:.2});
+function splitEl(el){if(el.dataset.sp)return;el.dataset.sp=1;el.innerHTML=el.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><span style="transition-delay:${Math.min(i,14)*45}ms">${w}</span></span>`).join(' ');sio2.observe(el)}
+$$('.split').forEach(splitEl);
+
+/* cursor + magnetic */
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(fine&&!reduce){const cu=$('#cur');let cx=-50,cy=-50,tx=-50,ty=-50;addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cu.classList.toggle('v',!!e.target.closest('.card'))});let cr=false;const cl=()=>{cx+=(tx-cx)*.25;cy+=(ty-cy)*.25;cu.style.transform=`translate3d(${cx}px,${cy}px,0)`;if(Math.abs(tx-cx)+Math.abs(ty-cy)>.3)requestAnimationFrame(cl);else cr=false};addEventListener('pointermove',()=>{if(!cr){cr=true;requestAnimationFrame(cl)}},{passive:true});
+ $$('.pill,.btn').forEach(m=>{let r;m.addEventListener('pointerenter',()=>{r=m.getBoundingClientRect()});m.addEventListener('pointermove',e=>{if(!r)return;m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});m.addEventListener('pointerleave',()=>{m.style.transform='';r=null})});
+}
+
+/* CV download */
+let dlns=null;(async()=>{try{dlns=window.claude&&claude.use?await claude.use('downloads'):null}catch(e){dlns=null}})();
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-cv]');if(!a||!dlns)return;e.preventDefault();try{const b64=(await (await fetch('cvdocx.b64.txt')).text()).trim();const bin=atob(b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const blob=new Blob([u],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});await dlns.save({filename:'Jerusha_Jawahar_CV.docx',data:blob})}catch(err){if(err&&err.name!=='AbortError')location.href='cv.html'}});
+
+/* routing */
+const route=()=>{const h=location.hash.slice(1);
+ if(h.startsWith('case-')&&CASES[h.slice(5)]){flash(()=>{showCase(h.slice(5));enhanceCase(h.slice(5));document.body.classList.add('casemode');scrollTo(0,0)});return}
+ if(document.body.classList.contains('casemode')){flash(()=>{document.body.classList.remove('casemode');document.title='Meet the engineer · Jerusha Jawahar';requestAnimationFrame(()=>{sizeHS();scrollHS()});const el=h&&document.getElementById(h);el?el.scrollIntoView():scrollTo(0,0)});return}
+ const el=h&&document.getElementById(h);if(el)el.scrollIntoView()};
+addEventListener('hashchange',route);if(location.hash)route();
+}
+</script>
+</body>
+</html>
